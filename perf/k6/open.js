@@ -22,6 +22,7 @@ const POLL_SECONDS = Number(__ENV.POLL_SECONDS || 1);
 const reserved = new Counter('reserve_success');
 const soldOut = new Counter('sold_out');
 const failed = new Counter('reserve_failed');
+const gaveUp = new Counter('reserve_conflict_gave_up');   // 두 번 다 409(남이 먼저 산 좌석)라 포기
 const timeToResult = new Trend('time_to_result', true);
 const queueWait = new Trend('queue_wait', true);
 const admittedCount = new Counter('queue_admitted');
@@ -51,8 +52,13 @@ export function setup() {
   if (!OPEN_SCHEDULE) throw new Error('OPEN_SCHEDULE에 회차 id를 넣어 주세요');
   const tokens = [];
   for (let i = 1; i <= VUS; i++) {
-    const res = http.post(`${BASE_URL}/api/v1/members/login`,
-      JSON.stringify({ loginId: `perf${MEMBER_OFFSET + i}`, password: PASSWORD }), { headers: JSON_HEADERS });
+    const body = JSON.stringify({ loginId: `perf${MEMBER_OFFSET + i}`, password: PASSWORD });
+    let res = http.post(`${BASE_URL}/api/v1/members/login`, body, { headers: JSON_HEADERS });
+    // 연결 실패 한 번에 측정 전체가 멈추지 않게 다시 시도
+    for (let retry = 0; res.status === 0 && retry < 5; retry++) {
+      sleep(1);
+      res = http.post(`${BASE_URL}/api/v1/members/login`, body, { headers: JSON_HEADERS });
+    }
     tokens.push(res.json('accessToken'));
   }
   return { tokens };
@@ -137,6 +143,7 @@ export default function (data) {
       break;
     }
     // 409: 고르는 사이 다른 사람이 먼저 산 좌석 -> 좌석을 새로 받아 한 번 더
+    if (attempt === 1) gaveUp.add(1);
   }
   timeToResult.add(Date.now() - openedAt);
 }
