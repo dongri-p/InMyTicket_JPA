@@ -98,7 +98,8 @@ function waitInQueue(token) {
   const openedAt = Date.now();
   while (state === 'WAITING') {
     sleep(POLL_SECONDS);
-    state = http.get(`${BASE_URL}/api/v1/schedules/${OPEN_SCHEDULE}/queue/me`, auth(token, 'queue')).json('state');
+    const me = http.get(`${BASE_URL}/api/v1/schedules/${OPEN_SCHEDULE}/queue/me`, auth(token, 'queue'));
+    state = me.status === 0 ? 'WAITING' : me.json('state');   // 연결 실패는 대기 화면처럼 다음 주기에 다시 물어봄
   }
   queueWait.add(Date.now() - openedAt);
   check(state, { 'admitted or queue closed': (s) => s === 'ADMITTED' || s === 'NO_QUEUE' });
