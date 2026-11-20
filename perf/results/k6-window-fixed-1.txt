@@ -1,0 +1,309 @@
+time="2026-11-20T14:45:48Z" level=warning msg="Request Failed" error="Post \"http://host.docker.internal:8081/api/v1/schedules/10010/queue\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:10Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:49:11Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/queue/me\": dial: i/o timeout"
+time="2026-11-20T14:50:40Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10010/seats?page=9&size=100\": dial: i/o timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{api:queue}
+    ✓ 'p(95)<100000' p(95)=8.02ms
+
+    http_req_duration{api:reserve,path:admitted}
+    ✓ 'p(95)<100000' p(95)=18.56ms
+
+    http_req_duration{api:reserve,path:bypass}
+    ✓ 'p(95)<100000' p(95)=15.06ms
+
+    http_req_duration{api:reserve}
+    ✓ 'p(95)<100000' p(95)=18.52ms
+
+    http_req_duration{api:seats,path:admitted}
+    ✓ 'p(95)<100000' p(95)=6.69ms
+
+    http_req_duration{api:seats,path:bypass}
+    ✓ 'p(95)<100000' p(95)=6.36ms
+
+    http_req_duration{api:seats}
+    ✓ 'p(95)<100000' p(95)=6.68ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 1000    2.627758/s
+    checks_succeeded...................: 100.00% 1000 out of 1000
+    checks_failed......................: 0.00%   0 out of 1000
+
+    ✓ admitted or queue closed
+
+    CUSTOM
+    queue_admitted................................................................: 995    2.614619/s
+    queue_bypassed................................................................: 5      0.013139/s
+    queue_wait....................................................................: avg=1m41s   p(50)=1m40s   p(90)=3m1s    p(95)=3m11s   p(99)=3m19s    max=3m21s   
+    reserve_success...............................................................: 1000   2.627758/s
+    time_to_result................................................................: avg=1m41s   p(50)=1m41s   p(90)=3m2s    p(95)=3m11s   p(99)=3m19s    max=3m21s   
+
+    HTTP
+    http_req_duration.............................................................: avg=9.39ms  p(50)=3.35ms  p(90)=5.87ms  p(95)=8.52ms  p(99)=191.51ms max=1.15s   
+      { api:queue }...............................................................: avg=9.41ms  p(50)=3.24ms  p(90)=5.65ms  p(95)=8.02ms  p(99)=207.82ms max=1.15s   
+      { api:reserve,path:admitted }...............................................: avg=13.92ms p(50)=12.78ms p(90)=17.17ms p(95)=18.56ms p(99)=23.97ms  max=123.44ms
+      { api:reserve,path:bypass }.................................................: avg=13.37ms p(50)=13.86ms p(90)=15ms    p(95)=15.06ms p(99)=15.11ms  max=15.12ms 
+      { api:reserve }.............................................................: avg=13.91ms p(50)=12.79ms p(90)=17.16ms p(95)=18.52ms p(99)=23.96ms  max=123.44ms
+      { api:seats,path:admitted }.................................................: avg=4.86ms  p(50)=4.33ms  p(90)=5.74ms  p(95)=6.69ms  p(99)=9.91ms   max=298.17ms
+      { api:seats,path:bypass }...................................................: avg=4.63ms  p(50)=4.53ms  p(90)=5.66ms  p(95)=6.36ms  p(99)=7.32ms   max=7.51ms  
+      { api:seats }...............................................................: avg=4.86ms  p(50)=4.33ms  p(90)=5.74ms  p(95)=6.68ms  p(99)=9.89ms   max=298.17ms
+      { expected_response:true }..................................................: avg=9.39ms  p(50)=3.35ms  p(90)=5.87ms  p(95)=8.52ms  p(99)=191.74ms max=1.15s   
+    http_req_failed...............................................................: 0.01%  44 out of 244853
+    http_reqs.....................................................................: 244853 643.414479/s
+
+    EXECUTION
+    iteration_duration............................................................: avg=3m55s   p(50)=3m54s   p(90)=5m16s   p(95)=5m25s   p(99)=5m33s    max=5m35s   
+    iterations....................................................................: 1000   2.627758/s
+    vus...........................................................................: 5      min=0            max=1000
+    vus_max.......................................................................: 1000   min=1000         max=1000
+
+    NETWORK
+    data_received.................................................................: 195 MB 511 kB/s
+    data_sent.....................................................................: 91 MB  238 kB/s
+
+
+
+
+== schedule 10010: 초당 예매 생성 수 (reservation.reserved_at)
+sec	n
+23:47:33	5
+23:47:34	5
+23:47:35	5
+23:47:36	6
+23:47:37	4
+23:47:38	5
+23:47:39	5
+23:47:40	6
+23:47:41	4
+23:47:42	5
+23:47:43	6
+23:47:44	5
+23:47:45	6
+23:47:46	4
+23:47:47	5
+23:47:48	4
+23:47:49	5
+23:47:50	5
+23:47:51	5
+23:47:52	5
+23:47:53	5
+23:47:54	6
+23:47:55	5
+23:47:56	4
+23:47:57	5
+23:47:58	6
+23:47:59	6
+23:48:00	5
+23:48:01	3
+23:48:02	5
+23:48:03	6
+23:48:04	4
+23:48:05	5
+23:48:06	5
+23:48:07	5
+23:48:08	5
+23:48:09	5
+23:48:10	6
+23:48:11	5
+23:48:12	4
+23:48:13	5
+23:48:14	5
+23:48:15	5
+23:48:16	8
+23:48:17	2
+23:48:18	5
+23:48:19	8
+23:48:20	2
+23:48:21	7
+23:48:22	3
+23:48:23	5
+23:48:24	5
+23:48:25	6
+23:48:26	4
+23:48:27	5
+23:48:28	5
+23:48:29	5
+23:48:30	6
+23:48:31	5
+23:48:32	4
+23:48:33	6
+23:48:34	4
+23:48:35	6
+23:48:36	4
+23:48:37	7
+23:48:38	3
+23:48:39	5
+23:48:40	5
+23:48:41	4
+23:48:42	4
+23:48:43	5
+23:48:44	5
+23:48:45	5
+23:48:46	5
+23:48:47	5
+23:48:48	4
+23:48:49	4
+23:48:50	4
+23:48:51	6
+23:48:52	4
+23:48:53	5
+23:48:54	5
+23:48:55	5
+23:48:56	5
+23:48:57	4
+23:48:58	5
+23:48:59	4
+23:49:00	4
+23:49:01	5
+23:49:02	4
+23:49:03	4
+23:49:04	5
+23:49:05	3
+23:49:06	5
+23:49:07	4
+23:49:08	4
+23:49:09	5
+23:49:10	5
+23:49:11	15
+23:49:12	7
+23:49:13	5
+23:49:14	6
+23:49:15	4
+23:49:16	4
+23:49:17	4
+23:49:18	5
+23:49:19	6
+23:49:20	4
+23:49:21	7
+23:49:22	5
+23:49:23	3
+23:49:24	4
+23:49:25	7
+23:49:26	4
+23:49:27	4
+23:49:28	5
+23:49:29	7
+23:49:30	5
+23:49:31	5
+23:49:32	6
+23:49:33	3
+23:49:34	4
+23:49:35	7
+23:49:36	3
+23:49:37	6
+23:49:38	6
+23:49:39	5
+23:49:40	4
+23:49:41	6
+23:49:42	5
+23:49:43	4
+23:49:44	5
+23:49:45	5
+23:49:46	5
+23:49:47	5
+23:49:48	4
+23:49:49	6
+23:49:50	5
+23:49:51	5
+23:49:52	5
+23:49:53	4
+23:49:54	6
+23:49:55	4
+23:49:56	5
+23:49:57	6
+23:49:58	4
+23:49:59	5
+23:50:00	5
+23:50:01	5
+23:50:02	6
+23:50:03	5
+23:50:04	4
+23:50:05	5
+23:50:06	5
+23:50:07	5
+23:50:08	5
+23:50:09	5
+23:50:10	4
+23:50:11	5
+23:50:12	5
+23:50:13	5
+23:50:14	5
+23:50:15	5
+23:50:16	5
+23:50:17	5
+23:50:18	5
+23:50:19	5
+23:50:20	5
+23:50:21	5
+23:50:22	5
+23:50:23	5
+23:50:24	5
+23:50:25	5
+23:50:26	5
+23:50:27	5
+23:50:28	5
+23:50:29	5
+23:50:30	5
+23:50:31	5
+23:50:32	5
+23:50:33	5
+23:50:34	5
+23:50:35	5
+23:50:36	5
+23:50:37	5
+23:50:38	5
+23:50:39	5
+23:50:40	6
+23:50:41	5
+23:50:42	5
+23:50:43	5
+23:50:44	5
+23:50:45	5
+23:50:46	5
+23:50:47	5
+23:50:48	5
+23:50:49	5
+23:50:50	5
+23:50:51	5
+23:50:52	5
+23:50:53	5
+chk	n
+dup_tickets_per_seat	0
