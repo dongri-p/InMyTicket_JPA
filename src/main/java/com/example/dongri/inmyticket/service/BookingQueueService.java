@@ -20,7 +20,9 @@ import com.example.dongri.inmyticket.domain.Schedule;
 import lombok.extern.slf4j.Slf4j;
 
 // 예매 오픈 직후 몰리는 요청을 순번대로 흘려보내는 대기열 (Redis)
-// - 회차의 예매 오픈 시각부터 window-minutes 동안만 운영. 그 밖의 시간엔 Redis를 쓰지 않음 (오픈 시각 없는 회차도)
+// - 회차의 예매 오픈 시각부터 window-minutes 동안 운영. 그 뒤에도 줄에 남은 사람이 있으면 다 빠질 때까지 계속 운영
+//   (시간만 보고 닫으면 남은 대기자 전원이 입장 허가 없이 한꺼번에 예매로 들어옴 - 입장 속도 x 운영 시간보다 많이 몰릴 때)
+// - 줄이 빈 것을 한 번 확인한 회차는 이 서버에서 다시 Redis를 보지 않음. 오픈 시각 없는 회차도 Redis를 쓰지 않음
 // - 줄 서기: queue:{회차}:waiting (Sorted Set, 점수 = 줄 선 시각). 다시 요청해도 순번 유지(ZADD NX)
 // - 입장: 1초마다 앞에서 admit-per-second명을 꺼내(ZPOPMIN) queue:{회차}:admitted:{회원} 키를 TTL로 줌
 // - 예매 API는 좌석 락을 잡기 전에 이 키가 있는지만 봄
@@ -54,6 +56,9 @@ public class BookingQueueService {
     // 한가할 때 스케줄러가 Redis를 전혀 부르지 않게 하려고 둠 (서버가 재시작돼도 대기 화면이 순번을 다시 물어오면 채워짐)
     private final Set<Long> activeScheduleIds = ConcurrentHashMap.newKeySet();
 
+    // 운영 시간이 지난 뒤 줄이 빈 것을 확인한 회차. 한 번 비면 다시 줄을 세우지 않으므로 이후엔 Redis를 부르지 않음
+    private final Set<Long> drainedScheduleIds = ConcurrentHashMap.newKeySet();
+
     public BookingQueueService(StringRedisTemplate redis,
                                @Value("${booking-queue.window-minutes}") long windowMinutes,
                                @Value("${booking-queue.admission-ttl-minutes}") long admissionTtlMinutes,
@@ -64,10 +69,30 @@ public class BookingQueueService {
         this.admitPerSecond = admitPerSecond;
     }
 
-    // 대기열 운영 중인 회차인지: 예매 오픈 시각 ~ 오픈 + window
+    // 대기열 운영 중인 회차인지: 예매 오픈 시각 ~ 오픈 + window, 그 뒤엔 줄이 다 빠질 때까지
     public boolean isQueueActive(Schedule schedule, LocalDateTime now) {
         LocalDateTime openAt = schedule.getBookingOpenAt();
-        return openAt != null && !now.isBefore(openAt) && now.isBefore(openAt.plus(window));
+        if (openAt == null || now.isBefore(openAt)) {
+            return false;
+        }
+        if (now.isBefore(openAt.plus(window))) {
+            return true;
+        }
+        return !isDrained(schedule.getId());
+    }
+
+    // 운영 시간이 지난 회차의 줄이 비었는지. Redis가 응답하지 않으면 남은 사람이 있는지 알 수 없으므로
+    // 운영 시간 안과 같이 503 (대기열을 건너뛰고 예매를 열어 주지 않음)
+    private boolean isDrained(Long scheduleId) {
+        if (drainedScheduleIds.contains(scheduleId)) {
+            return true;
+        }
+        Long waiting = withRedis(() -> redis.opsForZSet().zCard(waitingKey(scheduleId)));
+        if (waiting == null || waiting == 0) {
+            drainedScheduleIds.add(scheduleId);
+            return true;
+        }
+        return false;
     }
 
     // 줄 서기. 이미 서 있거나 입장한 회원이면 지금 상태를 그대로 돌려줌

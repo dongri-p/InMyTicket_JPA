@@ -156,7 +156,36 @@ public class BookingQueueTest {
     }
 
     @Test
-    @DisplayName("대기열 운영 시간이 지난 회차는 줄 없이 바로 예매하고 Redis를 쓰지 않는다")
+    @DisplayName("운영 시간이 지나도 줄에 남은 사람이 있으면 순서대로만 입장시키고, 줄이 다 빠지면 대기열을 닫는다")
+    void afterWindow_keepsQueueUntilDrained() {
+        LocalDateTime openAt = LocalDateTime.now().minusMinutes(1);
+        Schedule schedule = seatWithOpenAt(openAt).getSchedule();
+        Long a = 910_001L, b = 910_002L, c = 910_003L, late = 910_004L, after = 910_005L;
+        LocalDateTime inWindow = LocalDateTime.now();
+        bookingQueueService.join(schedule, a, inWindow);
+        bookingQueueService.join(schedule, b, inWindow);
+        bookingQueueService.join(schedule, c, inWindow);
+        bookingQueueService.admitAll();   // 2명 입장 -> C만 줄에 남음
+
+        // 운영 시간(30분)이 지난 시점: C는 아직 줄에 있으므로 입장 허가 없이 예매할 수 없음
+        LocalDateTime afterWindow = openAt.plusMinutes(31);
+        Assertions.assertEquals("WAITING", bookingQueueService.status(schedule, c, afterWindow).state());
+        BusinessException bypass = Assertions.assertThrows(BusinessException.class,
+                () -> bookingQueueService.assertAdmitted(schedule, c, afterWindow));
+        Assertions.assertEquals(ErrorCode.QUEUE_ENTRY_REQUIRED, bypass.getErrorCode());
+        // 이때 새로 온 사람도 C 뒤에 줄을 섬 (먼저 기다린 사람을 앞지르지 않음)
+        Assertions.assertEquals(2L, bookingQueueService.join(schedule, late, afterWindow).position());
+
+        // 남은 사람이 모두 입장 -> 줄이 비었으니 대기열을 닫고 누구나 바로 예매 (방금 입장한 C도 NO_QUEUE로 좌석 화면)
+        bookingQueueService.admitAll();
+        Assertions.assertEquals("NO_QUEUE", bookingQueueService.status(schedule, c, afterWindow).state());
+        Assertions.assertDoesNotThrow(() -> bookingQueueService.assertAdmitted(schedule, c, afterWindow));
+        Assertions.assertEquals("NO_QUEUE", bookingQueueService.status(schedule, after, afterWindow).state());
+        Assertions.assertDoesNotThrow(() -> bookingQueueService.assertAdmitted(schedule, after, afterWindow));
+    }
+
+    @Test
+    @DisplayName("줄이 빈 채로 운영 시간이 지난 회차는 줄 없이 바로 예매하고 줄을 만들지 않는다")
     void afterWindow_noQueue() {
         Seat seat = seatWithOpenAt(LocalDateTime.now().minusMinutes(31));
         Member member = TestFixtures.createAndSaveMember(memberRepository, "qLate");
