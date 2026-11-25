@@ -1,0 +1,315 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 3300 max VUs, 1m30s max duration (incl. graceful stop):
+              * book: 5.00 iterations/s for 1m0s (maxVUs: 50-300, exec: book, gracefulStop: 30s)
+              * poll: 1500.00 iterations/s for 1m0s (maxVUs: 500-3000, exec: poll, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+running (0m02.0s), 0003/0550 VUs, 1230 complete and 0 interrupted iterations
+book   [   1% ] 001/050 VUs    0m00.8s/1m0s  5.00 iters/s
+poll   [   1% ] 0002/0500 VUs  0m00.8s/1m0s  1500.00 iters/s
+
+running (0m03.0s), 0003/0550 VUs, 2735 complete and 0 interrupted iterations
+book   [   3% ] 001/050 VUs    0m01.8s/1m0s  5.00 iters/s
+poll   [   3% ] 0002/0500 VUs  0m01.8s/1m0s  1500.00 iters/s
+
+running (0m04.0s), 0003/0550 VUs, 4241 complete and 0 interrupted iterations
+book   [   5% ] 001/050 VUs    0m02.8s/1m0s  5.00 iters/s
+poll   [   5% ] 0002/0500 VUs  0m02.8s/1m0s  1500.00 iters/s
+
+running (0m05.0s), 0004/0550 VUs, 5745 complete and 0 interrupted iterations
+book   [   6% ] 001/050 VUs    0m03.8s/1m0s  5.00 iters/s
+poll   [   6% ] 0002/0500 VUs  0m03.8s/1m0s  1500.00 iters/s
+
+running (0m06.0s), 0004/0550 VUs, 7249 complete and 0 interrupted iterations
+book   [   8% ] 001/050 VUs    0m04.8s/1m0s  5.00 iters/s
+poll   [   8% ] 0003/0500 VUs  0m04.8s/1m0s  1500.00 iters/s
+
+running (0m07.0s), 0003/0550 VUs, 8755 complete and 0 interrupted iterations
+book   [  10% ] 001/050 VUs    0m05.8s/1m0s  5.00 iters/s
+poll   [  10% ] 0002/0500 VUs  0m05.8s/1m0s  1500.00 iters/s
+
+running (0m08.0s), 0003/0550 VUs, 10261 complete and 0 interrupted iterations
+book   [  11% ] 001/050 VUs    0m06.8s/1m0s  5.00 iters/s
+poll   [  11% ] 0002/0500 VUs  0m06.8s/1m0s  1500.00 iters/s
+
+running (0m09.0s), 0004/0550 VUs, 11765 complete and 0 interrupted iterations
+book   [  13% ] 001/050 VUs    0m07.8s/1m0s  5.00 iters/s
+poll   [  13% ] 0003/0500 VUs  0m07.8s/1m0s  1500.00 iters/s
+
+running (0m10.0s), 0003/0550 VUs, 13270 complete and 0 interrupted iterations
+book   [  15% ] 001/050 VUs    0m08.8s/1m0s  5.00 iters/s
+poll   [  15% ] 0002/0500 VUs  0m08.8s/1m0s  1500.00 iters/s
+
+running (0m11.0s), 0003/0550 VUs, 14775 complete and 0 interrupted iterations
+book   [  16% ] 001/050 VUs    0m09.8s/1m0s  5.00 iters/s
+poll   [  16% ] 0002/0500 VUs  0m09.8s/1m0s  1500.00 iters/s
+
+running (0m12.0s), 0003/0550 VUs, 16281 complete and 0 interrupted iterations
+book   [  18% ] 000/050 VUs    0m10.8s/1m0s  5.00 iters/s
+poll   [  18% ] 0003/0500 VUs  0m10.8s/1m0s  1500.00 iters/s
+
+running (0m13.0s), 0004/0550 VUs, 17785 complete and 0 interrupted iterations
+book   [  20% ] 001/050 VUs    0m11.8s/1m0s  5.00 iters/s
+poll   [  20% ] 0003/0500 VUs  0m11.8s/1m0s  1500.00 iters/s
+
+running (0m14.0s), 0002/0550 VUs, 19291 complete and 0 interrupted iterations
+book   [  21% ] 000/050 VUs    0m12.8s/1m0s  5.00 iters/s
+poll   [  21% ] 0003/0500 VUs  0m12.8s/1m0s  1500.00 iters/s
+
+running (0m15.0s), 0005/0550 VUs, 20795 complete and 0 interrupted iterations
+book   [  23% ] 001/050 VUs    0m13.8s/1m0s  5.00 iters/s
+poll   [  23% ] 0004/0500 VUs  0m13.8s/1m0s  1500.00 iters/s
+
+running (0m16.0s), 0002/0550 VUs, 22301 complete and 0 interrupted iterations
+book   [  25% ] 000/050 VUs    0m14.8s/1m0s  5.00 iters/s
+poll   [  25% ] 0003/0500 VUs  0m14.8s/1m0s  1500.00 iters/s
+
+running (0m17.0s), 0003/0550 VUs, 23806 complete and 0 interrupted iterations
+book   [  26% ] 001/050 VUs    0m15.8s/1m0s  5.00 iters/s
+poll   [  26% ] 0002/0500 VUs  0m15.8s/1m0s  1500.00 iters/s
+
+running (0m18.0s), 0003/0550 VUs, 25310 complete and 0 interrupted iterations
+book   [  28% ] 001/050 VUs    0m16.8s/1m0s  5.00 iters/s
+poll   [  28% ] 0002/0500 VUs  0m16.8s/1m0s  1500.00 iters/s
+
+running (0m19.0s), 0003/0550 VUs, 26816 complete and 0 interrupted iterations
+book   [  30% ] 000/050 VUs    0m17.8s/1m0s  5.00 iters/s
+poll   [  30% ] 0003/0500 VUs  0m17.8s/1m0s  1500.00 iters/s
+
+running (0m20.0s), 0003/0550 VUs, 28320 complete and 0 interrupted iterations
+book   [  31% ] 001/050 VUs    0m18.8s/1m0s  5.00 iters/s
+poll   [  31% ] 0002/0500 VUs  0m18.8s/1m0s  1500.00 iters/s
+
+running (0m21.0s), 0002/0550 VUs, 29825 complete and 0 interrupted iterations
+book   [  33% ] 000/050 VUs    0m19.8s/1m0s  5.00 iters/s
+poll   [  33% ] 0002/0500 VUs  0m19.8s/1m0s  1500.00 iters/s
+
+running (0m22.0s), 0002/0550 VUs, 31332 complete and 0 interrupted iterations
+book   [  35% ] 000/050 VUs    0m20.8s/1m0s  5.00 iters/s
+poll   [  35% ] 0002/0500 VUs  0m20.8s/1m0s  1500.00 iters/s
+
+running (0m23.0s), 0002/0550 VUs, 32836 complete and 0 interrupted iterations
+book   [  36% ] 000/050 VUs    0m21.8s/1m0s  5.00 iters/s
+poll   [  36% ] 0002/0500 VUs  0m21.8s/1m0s  1500.00 iters/s
+
+running (0m24.0s), 0003/0550 VUs, 34341 complete and 0 interrupted iterations
+book   [  38% ] 001/050 VUs    0m22.8s/1m0s  5.00 iters/s
+poll   [  38% ] 0002/0500 VUs  0m22.8s/1m0s  1500.00 iters/s
+
+running (0m25.0s), 0002/0550 VUs, 35846 complete and 0 interrupted iterations
+book   [  40% ] 000/050 VUs    0m23.8s/1m0s  5.00 iters/s
+poll   [  40% ] 0002/0500 VUs  0m23.8s/1m0s  1500.00 iters/s
+
+running (0m26.0s), 0002/0550 VUs, 37352 complete and 0 interrupted iterations
+book   [  41% ] 000/050 VUs    0m24.8s/1m0s  5.00 iters/s
+poll   [  41% ] 0002/0500 VUs  0m24.8s/1m0s  1500.00 iters/s
+
+running (0m27.0s), 0003/0550 VUs, 38855 complete and 0 interrupted iterations
+book   [  43% ] 001/050 VUs    0m25.8s/1m0s  5.00 iters/s
+poll   [  43% ] 0002/0500 VUs  0m25.8s/1m0s  1500.00 iters/s
+
+running (0m28.0s), 0002/0550 VUs, 40363 complete and 0 interrupted iterations
+book   [  45% ] 000/050 VUs    0m26.8s/1m0s  5.00 iters/s
+poll   [  45% ] 0002/0500 VUs  0m26.8s/1m0s  1500.00 iters/s
+
+running (0m29.0s), 0003/0550 VUs, 41865 complete and 0 interrupted iterations
+book   [  46% ] 000/050 VUs    0m27.8s/1m0s  5.00 iters/s
+poll   [  46% ] 0003/0500 VUs  0m27.8s/1m0s  1500.00 iters/s
+
+running (0m30.0s), 0002/0550 VUs, 43372 complete and 0 interrupted iterations
+book   [  48% ] 000/050 VUs    0m28.8s/1m0s  5.00 iters/s
+poll   [  48% ] 0002/0500 VUs  0m28.8s/1m0s  1500.00 iters/s
+
+running (0m31.0s), 0001/0550 VUs, 44877 complete and 0 interrupted iterations
+book   [  50% ] 000/050 VUs    0m29.8s/1m0s  5.00 iters/s
+poll   [  50% ] 0002/0500 VUs  0m29.8s/1m0s  1500.00 iters/s
+
+running (0m32.0s), 0002/0550 VUs, 46382 complete and 0 interrupted iterations
+book   [  51% ] 000/050 VUs    0m30.8s/1m0s  5.00 iters/s
+poll   [  51% ] 0002/0500 VUs  0m30.8s/1m0s  1500.00 iters/s
+
+running (0m33.0s), 0002/0550 VUs, 47886 complete and 0 interrupted iterations
+book   [  53% ] 001/050 VUs    0m31.8s/1m0s  5.00 iters/s
+poll   [  53% ] 0001/0500 VUs  0m31.8s/1m0s  1500.00 iters/s
+
+running (0m34.0s), 0003/0550 VUs, 49391 complete and 0 interrupted iterations
+book   [  55% ] 001/050 VUs    0m32.8s/1m0s  5.00 iters/s
+poll   [  55% ] 0002/0500 VUs  0m32.8s/1m0s  1500.00 iters/s
+
+running (0m35.0s), 0001/0550 VUs, 50897 complete and 0 interrupted iterations
+book   [  56% ] 000/050 VUs    0m33.8s/1m0s  5.00 iters/s
+poll   [  56% ] 0001/0500 VUs  0m33.8s/1m0s  1500.00 iters/s
+
+running (0m36.0s), 0002/0550 VUs, 52401 complete and 0 interrupted iterations
+book   [  58% ] 000/050 VUs    0m34.8s/1m0s  5.00 iters/s
+poll   [  58% ] 0002/0500 VUs  0m34.8s/1m0s  1500.00 iters/s
+
+running (0m37.0s), 0002/0550 VUs, 53907 complete and 0 interrupted iterations
+book   [  60% ] 000/050 VUs    0m35.8s/1m0s  5.00 iters/s
+poll   [  60% ] 0002/0500 VUs  0m35.8s/1m0s  1500.00 iters/s
+
+running (0m38.0s), 0003/0550 VUs, 55410 complete and 0 interrupted iterations
+book   [  61% ] 001/050 VUs    0m36.8s/1m0s  5.00 iters/s
+poll   [  61% ] 0002/0500 VUs  0m36.8s/1m0s  1500.00 iters/s
+
+running (0m39.0s), 0003/0550 VUs, 56914 complete and 0 interrupted iterations
+book   [  63% ] 001/050 VUs    0m37.8s/1m0s  5.00 iters/s
+poll   [  63% ] 0002/0500 VUs  0m37.8s/1m0s  1500.00 iters/s
+
+running (0m40.0s), 0003/0550 VUs, 58421 complete and 0 interrupted iterations
+book   [  65% ] 001/050 VUs    0m38.8s/1m0s  5.00 iters/s
+poll   [  65% ] 0002/0500 VUs  0m38.8s/1m0s  1500.00 iters/s
+
+running (0m41.0s), 0003/0550 VUs, 59925 complete and 0 interrupted iterations
+book   [  66% ] 001/050 VUs    0m39.8s/1m0s  5.00 iters/s
+poll   [  66% ] 0002/0500 VUs  0m39.8s/1m0s  1500.00 iters/s
+
+running (0m42.0s), 0003/0550 VUs, 61430 complete and 0 interrupted iterations
+book   [  68% ] 001/050 VUs    0m40.8s/1m0s  5.00 iters/s
+poll   [  68% ] 0002/0500 VUs  0m40.8s/1m0s  1500.00 iters/s
+
+running (0m43.0s), 0003/0550 VUs, 62934 complete and 0 interrupted iterations
+book   [  70% ] 001/050 VUs    0m41.8s/1m0s  5.00 iters/s
+poll   [  70% ] 0002/0500 VUs  0m41.8s/1m0s  1500.00 iters/s
+
+running (0m44.0s), 0003/0550 VUs, 64439 complete and 0 interrupted iterations
+book   [  71% ] 001/050 VUs    0m42.8s/1m0s  5.00 iters/s
+poll   [  71% ] 0002/0500 VUs  0m42.8s/1m0s  1500.00 iters/s
+
+running (0m45.0s), 0005/0550 VUs, 65944 complete and 0 interrupted iterations
+book   [  73% ] 000/050 VUs    0m43.8s/1m0s  5.00 iters/s
+poll   [  73% ] 0005/0500 VUs  0m43.8s/1m0s  1500.00 iters/s
+
+running (0m46.0s), 0002/0550 VUs, 67449 complete and 0 interrupted iterations
+book   [  75% ] 001/050 VUs    0m44.8s/1m0s  5.00 iters/s
+poll   [  75% ] 0000/0500 VUs  0m44.8s/1m0s  1500.00 iters/s
+
+running (0m47.0s), 0001/0550 VUs, 68957 complete and 0 interrupted iterations
+book   [  76% ] 000/050 VUs    0m45.8s/1m0s  5.00 iters/s
+poll   [  76% ] 0001/0500 VUs  0m45.8s/1m0s  1500.00 iters/s
+
+running (0m48.0s), 0002/0550 VUs, 70462 complete and 0 interrupted iterations
+book   [  78% ] 000/050 VUs    0m46.8s/1m0s  5.00 iters/s
+poll   [  78% ] 0002/0500 VUs  0m46.8s/1m0s  1500.00 iters/s
+
+running (0m49.0s), 0002/0550 VUs, 71967 complete and 0 interrupted iterations
+book   [  80% ] 000/050 VUs    0m47.8s/1m0s  5.00 iters/s
+poll   [  80% ] 0002/0500 VUs  0m47.8s/1m0s  1500.00 iters/s
+
+running (0m50.0s), 0002/0550 VUs, 73471 complete and 0 interrupted iterations
+book   [  81% ] 000/050 VUs    0m48.8s/1m0s  5.00 iters/s
+poll   [  81% ] 0002/0500 VUs  0m48.8s/1m0s  1500.00 iters/s
+
+running (0m51.0s), 0003/0550 VUs, 74976 complete and 0 interrupted iterations
+book   [  83% ] 000/050 VUs    0m49.8s/1m0s  5.00 iters/s
+poll   [  83% ] 0002/0500 VUs  0m49.8s/1m0s  1500.00 iters/s
+
+running (0m52.0s), 0002/0550 VUs, 76481 complete and 0 interrupted iterations
+book   [  85% ] 000/050 VUs    0m50.8s/1m0s  5.00 iters/s
+poll   [  85% ] 0001/0500 VUs  0m50.8s/1m0s  1500.00 iters/s
+
+running (0m53.0s), 0002/0550 VUs, 77987 complete and 0 interrupted iterations
+book   [  86% ] 000/050 VUs    0m51.8s/1m0s  5.00 iters/s
+poll   [  86% ] 0002/0500 VUs  0m51.8s/1m0s  1500.00 iters/s
+
+running (0m54.0s), 0002/0550 VUs, 79492 complete and 0 interrupted iterations
+book   [  88% ] 000/050 VUs    0m52.8s/1m0s  5.00 iters/s
+poll   [  88% ] 0002/0500 VUs  0m52.8s/1m0s  1500.00 iters/s
+
+running (0m55.0s), 0002/0550 VUs, 80997 complete and 0 interrupted iterations
+book   [  90% ] 000/050 VUs    0m53.8s/1m0s  5.00 iters/s
+poll   [  90% ] 0002/0500 VUs  0m53.8s/1m0s  1500.00 iters/s
+
+running (0m56.0s), 0003/0550 VUs, 82501 complete and 0 interrupted iterations
+book   [  91% ] 000/050 VUs    0m54.8s/1m0s  5.00 iters/s
+poll   [  91% ] 0002/0500 VUs  0m54.8s/1m0s  1500.00 iters/s
+
+running (0m57.0s), 0002/0550 VUs, 84006 complete and 0 interrupted iterations
+book   [  93% ] 000/050 VUs    0m55.8s/1m0s  5.00 iters/s
+poll   [  93% ] 0001/0500 VUs  0m55.8s/1m0s  1500.00 iters/s
+
+running (0m58.0s), 0002/0550 VUs, 85512 complete and 0 interrupted iterations
+book   [  95% ] 000/050 VUs    0m56.8s/1m0s  5.00 iters/s
+poll   [  95% ] 0002/0500 VUs  0m56.8s/1m0s  1500.00 iters/s
+
+running (0m59.0s), 0002/0550 VUs, 87016 complete and 0 interrupted iterations
+book   [  96% ] 000/050 VUs    0m57.8s/1m0s  5.00 iters/s
+poll   [  96% ] 0002/0500 VUs  0m57.8s/1m0s  1500.00 iters/s
+
+running (1m00.0s), 0002/0550 VUs, 88521 complete and 0 interrupted iterations
+book   [  98% ] 000/050 VUs    0m58.8s/1m0s  5.00 iters/s
+poll   [  98% ] 0002/0500 VUs  0m58.8s/1m0s  1500.00 iters/s
+
+running (1m01.0s), 0002/0550 VUs, 90026 complete and 0 interrupted iterations
+book   [ 100% ] 000/050 VUs    0m59.8s/1m0s  5.00 iters/s
+poll   [ 100% ] 0002/0500 VUs  0m59.8s/1m0s  1500.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{api:poll}
+    ✓ 'p(95)<100000' p(95)=1.44ms
+
+    http_req_duration{api:reserve}
+    ✓ 'p(95)<100000' p(95)=15.28ms
+
+    http_req_duration{api:seats}
+    ✓ 'p(95)<100000' p(95)=8.31ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 300     4.905571/s
+    checks_succeeded...................: 100.00% 300 out of 300
+    checks_failed......................: 0.00%   0 out of 300
+
+    ✓ reserve 201
+
+    CUSTOM
+    poll_not_waiting........................................................: 901   14.733065/s
+    reserve_success.........................................................: 300   4.905571/s
+
+    HTTP
+    http_req_duration.......................................................: avg=1.31ms  p(50)=1.19ms p(90)=1.4ms   p(95)=1.81ms  p(99)=4.2ms   max=22.76ms
+      { api:poll }..........................................................: avg=1.23ms  p(50)=1.18ms p(90)=1.35ms  p(95)=1.44ms  p(99)=2.36ms  max=13.13ms
+      { api:reserve }.......................................................: avg=12.29ms p(50)=11.8ms p(90)=13.96ms p(95)=15.28ms p(99)=18.4ms  max=22.76ms
+      { api:seats }.........................................................: avg=5.95ms  p(50)=5.42ms p(90)=7.87ms  p(95)=8.31ms  p(99)=11.95ms max=19.31ms
+      { expected_response:true }............................................: avg=1.31ms  p(50)=1.19ms p(90)=1.4ms   p(95)=1.81ms  p(99)=4.2ms   max=22.76ms
+    http_req_failed.........................................................: 0.00% 0 out of 93611
+    http_reqs...............................................................: 93611 1530.718041/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=1.4ms   p(50)=1.28ms p(90)=1.47ms  p(95)=1.61ms  p(99)=3.22ms  max=34.71ms
+    iterations..............................................................: 90302 1476.609592/s
+    vus.....................................................................: 2     min=0          max=5  
+    vus_max.................................................................: 550   min=550        max=550
+
+    NETWORK
+    data_received...........................................................: 46 MB 759 kB/s
+    data_sent...............................................................: 34 MB 557 kB/s
+
+
+
+
+running (1m01.2s), 0000/0550 VUs, 90302 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ✓ [ 100% ] 0000/0500 VUs  1m0s  1500.00 iters/s
+
+== schedule queue=10033 book=10034 waiters=3000
+db_before: Com_select=5976 Questions=14387 
+db_after:  Com_select=7807 Questions=17759 
+elapsed_s: 60

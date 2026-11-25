@@ -1,0 +1,764 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 3300 max VUs, 1m30s max duration (incl. graceful stop):
+              * book: 5.00 iterations/s for 1m0s (maxVUs: 50-300, exec: book, gracefulStop: 30s)
+              * poll: 5000.00 iterations/s for 1m0s (maxVUs: 500-3000, exec: poll, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+running (0m04.0s), 0095/0550 VUs, 2344 complete and 0 interrupted iterations
+book   [   1% ] 001/050 VUs    0m00.5s/1m0s  5.00 iters/s
+poll   [   1% ] 0094/0500 VUs  0m00.5s/1m0s  5000.00 iters/s
+
+running (0m05.0s), 0096/0550 VUs, 7348 complete and 0 interrupted iterations
+book   [   2% ] 001/050 VUs    0m01.5s/1m0s  5.00 iters/s
+poll   [   2% ] 0094/0500 VUs  0m01.5s/1m0s  5000.00 iters/s
+
+running (0m06.0s), 0095/0550 VUs, 12354 complete and 0 interrupted iterations
+book   [   4% ] 001/050 VUs    0m02.5s/1m0s  5.00 iters/s
+poll   [   4% ] 0094/0500 VUs  0m02.5s/1m0s  5000.00 iters/s
+
+running (0m07.0s), 0106/0550 VUs, 17348 complete and 0 interrupted iterations
+book   [   6% ] 002/050 VUs    0m03.5s/1m0s  5.00 iters/s
+poll   [   6% ] 0105/0500 VUs  0m03.5s/1m0s  5000.00 iters/s
+
+running (0m08.0s), 0101/0550 VUs, 22358 complete and 0 interrupted iterations
+book   [   7% ] 005/050 VUs    0m04.5s/1m0s  5.00 iters/s
+poll   [   7% ] 0095/0500 VUs  0m04.5s/1m0s  5000.00 iters/s
+
+running (0m09.0s), 0012/0550 VUs, 27452 complete and 0 interrupted iterations
+book   [   9% ] 004/050 VUs    0m05.5s/1m0s  5.00 iters/s
+poll   [   9% ] 0007/0500 VUs  0m05.5s/1m0s  5000.00 iters/s
+
+running (0m10.0s), 0007/0550 VUs, 32462 complete and 0 interrupted iterations
+book   [  11% ] 000/050 VUs    0m06.5s/1m0s  5.00 iters/s
+poll   [  11% ] 0007/0500 VUs  0m06.5s/1m0s  5000.00 iters/s
+
+running (0m11.0s), 0007/0550 VUs, 37467 complete and 0 interrupted iterations
+book   [  12% ] 000/050 VUs    0m07.5s/1m0s  5.00 iters/s
+poll   [  12% ] 0007/0500 VUs  0m07.5s/1m0s  5000.00 iters/s
+
+running (0m12.0s), 0009/0550 VUs, 42470 complete and 0 interrupted iterations
+book   [  14% ] 000/050 VUs    0m08.5s/1m0s  5.00 iters/s
+poll   [  14% ] 0009/0500 VUs  0m08.5s/1m0s  5000.00 iters/s
+
+running (0m13.0s), 0006/0550 VUs, 47477 complete and 0 interrupted iterations
+book   [  16% ] 000/050 VUs    0m09.5s/1m0s  5.00 iters/s
+poll   [  16% ] 0006/0500 VUs  0m09.5s/1m0s  5000.00 iters/s
+
+running (0m14.0s), 0006/0550 VUs, 52484 complete and 0 interrupted iterations
+book   [  17% ] 000/050 VUs    0m10.5s/1m0s  5.00 iters/s
+poll   [  17% ] 0006/0500 VUs  0m10.5s/1m0s  5000.00 iters/s
+
+running (0m15.0s), 0008/0550 VUs, 57486 complete and 0 interrupted iterations
+book   [  19% ] 000/050 VUs    0m11.5s/1m0s  5.00 iters/s
+poll   [  19% ] 0007/0500 VUs  0m11.5s/1m0s  5000.00 iters/s
+
+running (0m16.0s), 0007/0550 VUs, 62492 complete and 0 interrupted iterations
+book   [  21% ] 000/050 VUs    0m12.5s/1m0s  5.00 iters/s
+poll   [  21% ] 0007/0500 VUs  0m12.5s/1m0s  5000.00 iters/s
+
+running (0m17.0s), 0007/0550 VUs, 67498 complete and 0 interrupted iterations
+book   [  22% ] 000/050 VUs    0m13.5s/1m0s  5.00 iters/s
+poll   [  22% ] 0007/0500 VUs  0m13.5s/1m0s  5000.00 iters/s
+
+running (0m18.0s), 0008/0550 VUs, 72501 complete and 0 interrupted iterations
+book   [  24% ] 000/050 VUs    0m14.5s/1m0s  5.00 iters/s
+poll   [  24% ] 0008/0500 VUs  0m14.5s/1m0s  5000.00 iters/s
+
+running (0m19.0s), 0018/0550 VUs, 77498 complete and 0 interrupted iterations
+book   [  26% ] 000/050 VUs    0m15.5s/1m0s  5.00 iters/s
+poll   [  26% ] 0018/0500 VUs  0m15.5s/1m0s  5000.00 iters/s
+
+running (0m20.0s), 0020/0550 VUs, 82499 complete and 0 interrupted iterations
+book   [  27% ] 000/050 VUs    0m16.5s/1m0s  5.00 iters/s
+poll   [  27% ] 0020/0500 VUs  0m16.5s/1m0s  5000.00 iters/s
+
+running (0m21.0s), 0018/0550 VUs, 87505 complete and 0 interrupted iterations
+book   [  29% ] 000/050 VUs    0m17.5s/1m0s  5.00 iters/s
+poll   [  29% ] 0018/0500 VUs  0m17.5s/1m0s  5000.00 iters/s
+
+running (0m22.0s), 0020/0550 VUs, 92509 complete and 0 interrupted iterations
+book   [  31% ] 000/050 VUs    0m18.5s/1m0s  5.00 iters/s
+poll   [  31% ] 0020/0500 VUs  0m18.5s/1m0s  5000.00 iters/s
+
+running (0m23.0s), 0086/0550 VUs, 97448 complete and 0 interrupted iterations
+book   [  32% ] 000/050 VUs    0m19.5s/1m0s  5.00 iters/s
+poll   [  32% ] 0085/0500 VUs  0m19.5s/1m0s  5000.00 iters/s
+
+running (0m24.0s), 0087/0550 VUs, 102452 complete and 0 interrupted iterations
+book   [  34% ] 000/050 VUs    0m20.5s/1m0s  5.00 iters/s
+poll   [  34% ] 0087/0500 VUs  0m20.5s/1m0s  5000.00 iters/s
+
+running (0m25.0s), 0084/0550 VUs, 107459 complete and 0 interrupted iterations
+book   [  36% ] 000/050 VUs    0m21.5s/1m0s  5.00 iters/s
+poll   [  36% ] 0084/0500 VUs  0m21.5s/1m0s  5000.00 iters/s
+
+running (0m26.0s), 0091/0550 VUs, 112458 complete and 0 interrupted iterations
+book   [  37% ] 000/050 VUs    0m22.5s/1m0s  5.00 iters/s
+poll   [  37% ] 0090/0500 VUs  0m22.5s/1m0s  5000.00 iters/s
+
+running (0m27.0s), 0087/0550 VUs, 117467 complete and 0 interrupted iterations
+book   [  39% ] 000/050 VUs    0m23.5s/1m0s  5.00 iters/s
+poll   [  39% ] 0087/0500 VUs  0m23.5s/1m0s  5000.00 iters/s
+
+running (0m28.0s), 0085/0550 VUs, 122475 complete and 0 interrupted iterations
+book   [  41% ] 000/050 VUs    0m24.5s/1m0s  5.00 iters/s
+poll   [  41% ] 0085/0500 VUs  0m24.5s/1m0s  5000.00 iters/s
+
+running (0m29.0s), 0085/0550 VUs, 127479 complete and 0 interrupted iterations
+book   [  42% ] 000/050 VUs    0m25.5s/1m0s  5.00 iters/s
+poll   [  42% ] 0085/0500 VUs  0m25.5s/1m0s  5000.00 iters/s
+
+running (0m30.0s), 0085/0550 VUs, 132484 complete and 0 interrupted iterations
+book   [  44% ] 000/050 VUs    0m26.5s/1m0s  5.00 iters/s
+poll   [  44% ] 0085/0500 VUs  0m26.5s/1m0s  5000.00 iters/s
+
+running (0m31.0s), 0118/0550 VUs, 137456 complete and 0 interrupted iterations
+book   [  46% ] 000/050 VUs    0m27.5s/1m0s  5.00 iters/s
+poll   [  46% ] 0118/0500 VUs  0m27.5s/1m0s  5000.00 iters/s
+
+running (0m32.0s), 0118/0550 VUs, 142461 complete and 0 interrupted iterations
+book   [  47% ] 000/050 VUs    0m28.5s/1m0s  5.00 iters/s
+poll   [  47% ] 0118/0500 VUs  0m28.5s/1m0s  5000.00 iters/s
+
+running (0m33.0s), 0124/0550 VUs, 147460 complete and 0 interrupted iterations
+book   [  49% ] 000/050 VUs    0m29.5s/1m0s  5.00 iters/s
+poll   [  49% ] 0124/0500 VUs  0m29.5s/1m0s  5000.00 iters/s
+
+running (0m34.0s), 0115/0550 VUs, 152475 complete and 0 interrupted iterations
+book   [  51% ] 000/050 VUs    0m30.5s/1m0s  5.00 iters/s
+poll   [  51% ] 0116/0500 VUs  0m30.5s/1m0s  5000.00 iters/s
+
+running (0m35.0s), 0116/0550 VUs, 157478 complete and 0 interrupted iterations
+book   [  52% ] 000/050 VUs    0m31.5s/1m0s  5.00 iters/s
+poll   [  52% ] 0116/0500 VUs  0m31.5s/1m0s  5000.00 iters/s
+
+running (0m36.0s), 0116/0550 VUs, 162483 complete and 0 interrupted iterations
+book   [  54% ] 000/050 VUs    0m32.5s/1m0s  5.00 iters/s
+poll   [  54% ] 0117/0500 VUs  0m32.5s/1m0s  5000.00 iters/s
+
+running (0m37.0s), 0116/0550 VUs, 167488 complete and 0 interrupted iterations
+book   [  56% ] 000/050 VUs    0m33.5s/1m0s  5.00 iters/s
+poll   [  56% ] 0116/0500 VUs  0m33.5s/1m0s  5000.00 iters/s
+
+running (0m38.0s), 0114/0550 VUs, 172495 complete and 0 interrupted iterations
+book   [  57% ] 000/050 VUs    0m34.5s/1m0s  5.00 iters/s
+poll   [  57% ] 0114/0500 VUs  0m34.5s/1m0s  5000.00 iters/s
+
+running (0m39.0s), 0157/0550 VUs, 177457 complete and 0 interrupted iterations
+book   [  59% ] 000/050 VUs    0m35.5s/1m0s  5.00 iters/s
+poll   [  59% ] 0157/0500 VUs  0m35.5s/1m0s  5000.00 iters/s
+
+running (0m40.0s), 0154/0550 VUs, 182465 complete and 0 interrupted iterations
+book   [  61% ] 000/050 VUs    0m36.5s/1m0s  5.00 iters/s
+poll   [  61% ] 0154/0500 VUs  0m36.5s/1m0s  5000.00 iters/s
+
+running (0m41.0s), 0154/0550 VUs, 187470 complete and 0 interrupted iterations
+book   [  62% ] 000/050 VUs    0m37.5s/1m0s  5.00 iters/s
+poll   [  62% ] 0154/0500 VUs  0m37.5s/1m0s  5000.00 iters/s
+
+running (0m42.0s), 0154/0550 VUs, 192475 complete and 0 interrupted iterations
+book   [  64% ] 000/050 VUs    0m38.5s/1m0s  5.00 iters/s
+poll   [  64% ] 0154/0500 VUs  0m38.5s/1m0s  5000.00 iters/s
+
+running (0m43.0s), 0153/0550 VUs, 197481 complete and 0 interrupted iterations
+book   [  66% ] 000/050 VUs    0m39.5s/1m0s  5.00 iters/s
+poll   [  66% ] 0153/0500 VUs  0m39.5s/1m0s  5000.00 iters/s
+
+running (0m44.0s), 0169/0550 VUs, 202470 complete and 0 interrupted iterations
+book   [  67% ] 000/050 VUs    0m40.5s/1m0s  5.00 iters/s
+poll   [  67% ] 0169/0500 VUs  0m40.5s/1m0s  5000.00 iters/s
+
+running (0m45.0s), 0169/0550 VUs, 207475 complete and 0 interrupted iterations
+book   [  69% ] 000/050 VUs    0m41.5s/1m0s  5.00 iters/s
+poll   [  69% ] 0169/0500 VUs  0m41.5s/1m0s  5000.00 iters/s
+
+running (0m46.0s), 0170/0550 VUs, 212477 complete and 0 interrupted iterations
+book   [  71% ] 000/050 VUs    0m42.5s/1m0s  5.00 iters/s
+poll   [  71% ] 0169/0500 VUs  0m42.5s/1m0s  5000.00 iters/s
+
+running (0m47.0s), 0169/0550 VUs, 217484 complete and 0 interrupted iterations
+book   [  72% ] 000/050 VUs    0m43.5s/1m0s  5.00 iters/s
+poll   [  72% ] 0169/0500 VUs  0m43.5s/1m0s  5000.00 iters/s
+
+running (0m48.0s), 0168/0550 VUs, 222491 complete and 0 interrupted iterations
+book   [  74% ] 000/050 VUs    0m44.5s/1m0s  5.00 iters/s
+poll   [  74% ] 0168/0500 VUs  0m44.5s/1m0s  5000.00 iters/s
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:25Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (0m49.0s), 0157/0550 VUs, 227505 complete and 0 interrupted iterations
+book   [  76% ] 000/050 VUs    0m45.5s/1m0s  5.00 iters/s
+poll   [  76% ] 0157/0500 VUs  0m45.5s/1m0s  5000.00 iters/s
+
+running (0m50.0s), 0171/0550 VUs, 232490 complete and 0 interrupted iterations
+book   [  77% ] 000/050 VUs    0m46.5s/1m0s  5.00 iters/s
+poll   [  77% ] 0171/0500 VUs  0m46.5s/1m0s  5000.00 iters/s
+
+running (0m51.0s), 0158/0550 VUs, 237516 complete and 0 interrupted iterations
+book   [  79% ] 000/050 VUs    0m47.5s/1m0s  5.00 iters/s
+poll   [  79% ] 0158/0500 VUs  0m47.5s/1m0s  5000.00 iters/s
+
+running (0m52.0s), 0159/0550 VUs, 242520 complete and 0 interrupted iterations
+book   [  81% ] 000/050 VUs    0m48.5s/1m0s  5.00 iters/s
+poll   [  81% ] 0160/0500 VUs  0m48.5s/1m0s  5000.00 iters/s
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:28Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:29Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (0m53.0s), 0156/0550 VUs, 247526 complete and 0 interrupted iterations
+book   [  82% ] 000/050 VUs    0m49.5s/1m0s  5.00 iters/s
+poll   [  82% ] 0156/0500 VUs  0m49.5s/1m0s  5000.00 iters/s
+
+running (0m54.0s), 0157/0550 VUs, 252532 complete and 0 interrupted iterations
+book   [  84% ] 000/050 VUs    0m50.5s/1m0s  5.00 iters/s
+poll   [  84% ] 0157/0500 VUs  0m50.5s/1m0s  5000.00 iters/s
+
+running (0m55.0s), 0158/0550 VUs, 257536 complete and 0 interrupted iterations
+book   [  86% ] 000/050 VUs    0m51.5s/1m0s  5.00 iters/s
+poll   [  86% ] 0158/0500 VUs  0m51.5s/1m0s  5000.00 iters/s
+
+running (0m56.0s), 0155/0550 VUs, 262543 complete and 0 interrupted iterations
+book   [  87% ] 000/050 VUs    0m52.5s/1m0s  5.00 iters/s
+poll   [  87% ] 0155/0500 VUs  0m52.5s/1m0s  5000.00 iters/s
+
+running (0m57.0s), 0165/0550 VUs, 267539 complete and 0 interrupted iterations
+book   [  89% ] 000/050 VUs    0m53.5s/1m0s  5.00 iters/s
+poll   [  89% ] 0165/0500 VUs  0m53.5s/1m0s  5000.00 iters/s
+
+running (0m58.0s), 0164/0550 VUs, 272545 complete and 0 interrupted iterations
+book   [  91% ] 000/050 VUs    0m54.5s/1m0s  5.00 iters/s
+poll   [  91% ] 0164/0500 VUs  0m54.5s/1m0s  5000.00 iters/s
+
+running (0m59.0s), 0166/0550 VUs, 277548 complete and 0 interrupted iterations
+book   [  92% ] 000/050 VUs    0m55.5s/1m0s  5.00 iters/s
+poll   [  92% ] 0166/0500 VUs  0m55.5s/1m0s  5000.00 iters/s
+
+running (1m00.0s), 0259/0550 VUs, 282460 complete and 0 interrupted iterations
+book   [  94% ] 000/050 VUs    0m56.5s/1m0s  5.00 iters/s
+poll   [  94% ] 0259/0500 VUs  0m56.5s/1m0s  5000.00 iters/s
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:37Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m01.0s), 0232/0550 VUs, 287490 complete and 0 interrupted iterations
+book   [  96% ] 000/050 VUs    0m57.5s/1m0s  5.00 iters/s
+poll   [  96% ] 0232/0500 VUs  0m57.5s/1m0s  5000.00 iters/s
+
+running (1m02.0s), 0237/0550 VUs, 292492 complete and 0 interrupted iterations
+book   [  97% ] 000/050 VUs    0m58.5s/1m0s  5.00 iters/s
+poll   [  97% ] 0238/0500 VUs  0m58.5s/1m0s  5000.00 iters/s
+
+running (1m03.0s), 0250/0550 VUs, 297484 complete and 0 interrupted iterations
+book   [  99% ] 000/050 VUs    0m59.5s/1m0s  5.00 iters/s
+poll   [  99% ] 0250/0500 VUs  0m59.5s/1m0s  5000.00 iters/s
+
+running (1m04.0s), 0228/0550 VUs, 300075 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m05.0s), 0228/0550 VUs, 300075 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m06.0s), 0228/0550 VUs, 300075 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m07.0s), 0228/0550 VUs, 300075 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m08.0s), 0228/0550 VUs, 300075 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:45Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m09.0s), 0190/0550 VUs, 300113 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m10.0s), 0190/0550 VUs, 300113 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m11.0s), 0190/0550 VUs, 300113 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m12.0s), 0190/0550 VUs, 300113 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m13.0s), 0190/0550 VUs, 300113 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:49Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m14.0s), 0174/0550 VUs, 300129 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m15.0s), 0172/0550 VUs, 300131 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m16.0s), 0172/0550 VUs, 300131 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m17.0s), 0172/0550 VUs, 300131 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m18.0s), 0172/0550 VUs, 300131 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m19.0s), 0171/0550 VUs, 300132 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m20.0s), 0171/0550 VUs, 300132 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m21.0s), 0167/0550 VUs, 300136 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m22.0s), 0167/0550 VUs, 300136 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:04:59Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m23.0s), 0100/0550 VUs, 300203 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m24.0s), 0100/0550 VUs, 300203 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m25.0s), 0100/0550 VUs, 300203 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m26.0s), 0100/0550 VUs, 300203 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m27.0s), 0093/0550 VUs, 300210 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m28.0s), 0093/0550 VUs, 300210 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+
+running (1m29.0s), 0093/0550 VUs, 300210 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m30.0s), 0016/0550 VUs, 300287 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:05:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m31.0s), 0012/0550 VUs, 300291 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:05:08Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:08Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+running (1m32.0s), 0010/0550 VUs, 300293 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 0250/0500 VUs  1m0s  5000.00 iters/s
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+time="2026-11-25T11:05:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10037/queue/me\": dial: i/o timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{api:poll}
+    ✓ 'p(95)<100000' p(95)=2.05ms
+
+    http_req_duration{api:reserve}
+    ✓ 'p(95)<100000' p(95)=15.96ms
+
+    http_req_duration{api:seats}
+    ✓ 'p(95)<100000' p(95)=8.18ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 300     3.23613/s
+    checks_succeeded...................: 100.00% 300 out of 300
+    checks_failed......................: 0.00%   0 out of 300
+
+    ✓ reserve 201
+
+    CUSTOM
+    poll_failed.............................................................: 324    3.495021/s
+    poll_not_waiting........................................................: 955    10.301681/s
+    reserve_success.........................................................: 300    3.23613/s
+
+    HTTP
+    http_req_duration.......................................................: avg=1.5ms   p(50)=1.34ms p(90)=1.74ms  p(95)=2.09ms  p(99)=5.66ms  max=30.17ms
+      { api:poll }..........................................................: avg=1.47ms  p(50)=1.33ms p(90)=1.63ms  p(95)=2.05ms  p(99)=5.27ms  max=16.18ms
+      { api:reserve }.......................................................: avg=12.5ms  p(50)=11.9ms p(90)=13.96ms p(95)=15.96ms p(99)=24.3ms  max=30.17ms
+      { api:seats }.........................................................: avg=6.2ms   p(50)=5.88ms p(90)=6.99ms  p(95)=8.18ms  p(99)=12.76ms max=17.26ms
+      { expected_response:true }............................................: avg=1.5ms   p(50)=1.34ms p(90)=1.74ms  p(95)=2.09ms  p(99)=5.67ms  max=30.17ms
+    http_req_failed.........................................................: 0.10%  324 out of 310612
+    http_reqs...............................................................: 310612 3350.603016/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=36.61ms p(50)=1.43ms p(90)=1.76ms  p(95)=2.36ms  p(99)=6.69ms  max=30s    
+    iterations..............................................................: 300303 3239.398792/s
+    vus.....................................................................: 10     min=0             max=259
+    vus_max.................................................................: 550    min=550           max=550
+
+    NETWORK
+    data_received...........................................................: 148 MB 1.6 MB/s
+    data_sent...............................................................: 113 MB 1.2 MB/s
+
+
+
+
+running (1m32.7s), 0000/0550 VUs, 300303 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ✓ [ 100% ] 0000/0500 VUs  1m0s  5000.00 iters/s
+
+== schedule queue=10037 book=10038 waiters=10000
+db_before: Com_select=9779 Questions=25379 
+db_after:  Com_select=11618 Questions=28770 
+elapsed_s: 89
