@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.dongri.inmyticket.api.dto.QueueStatusDto;
 import com.example.dongri.inmyticket.config.AuthenticatedMember;
 import com.example.dongri.inmyticket.service.BookingQueueService;
-import com.example.dongri.inmyticket.service.ScheduleService;
+import com.example.dongri.inmyticket.service.QueuePollCache;
 
 import lombok.RequiredArgsConstructor;
 
@@ -21,7 +21,8 @@ import lombok.RequiredArgsConstructor;
 public class BookingQueueApiController {
 
     private final BookingQueueService bookingQueueService;
-    private final ScheduleService scheduleService;
+    // 회차 오픈 시각·잔여석은 캐시에서 (순번 조회는 대기자 수만큼 2초마다 들어오므로 매번 DB를 읽으면 커넥션 풀 앞에 줄이 섬)
+    private final QueuePollCache queuePollCache;
 
     // 줄 서기 (이미 서 있으면 순번 유지)
     @PostMapping("/api/v1/schedules/{scheduleId}/queue")
@@ -29,7 +30,7 @@ public class BookingQueueApiController {
             @AuthenticationPrincipal AuthenticatedMember authenticatedMember,
             @PathVariable Long scheduleId) {
 
-        return withAvailableSeats(bookingQueueService.join(scheduleService.findSchedule(scheduleId),
+        return withAvailableSeats(bookingQueueService.join(queuePollCache.opening(scheduleId),
                 authenticatedMember.getMemberId(), LocalDateTime.now()), scheduleId);
     }
 
@@ -39,7 +40,7 @@ public class BookingQueueApiController {
             @AuthenticationPrincipal AuthenticatedMember authenticatedMember,
             @PathVariable Long scheduleId) {
 
-        return withAvailableSeats(bookingQueueService.status(scheduleService.findSchedule(scheduleId),
+        return withAvailableSeats(bookingQueueService.status(queuePollCache.opening(scheduleId),
                 authenticatedMember.getMemberId(), LocalDateTime.now()), scheduleId);
     }
 
@@ -48,6 +49,6 @@ public class BookingQueueApiController {
         if (!status.isWaiting()) {
             return status;
         }
-        return status.withAvailableSeats(scheduleService.countAvailableSeatsRecent(scheduleId));
+        return status.withAvailableSeats(queuePollCache.availableSeats(scheduleId));
     }
 }

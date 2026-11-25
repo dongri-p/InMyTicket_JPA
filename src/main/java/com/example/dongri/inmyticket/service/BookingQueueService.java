@@ -71,14 +71,18 @@ public class BookingQueueService {
 
     // 대기열 운영 중인 회차인지: 예매 오픈 시각 ~ 오픈 + window, 그 뒤엔 줄이 다 빠질 때까지
     public boolean isQueueActive(Schedule schedule, LocalDateTime now) {
-        LocalDateTime openAt = schedule.getBookingOpenAt();
+        return isQueueActive(QueueOpening.of(schedule), now);
+    }
+
+    public boolean isQueueActive(QueueOpening schedule, LocalDateTime now) {
+        LocalDateTime openAt = schedule.bookingOpenAt();
         if (openAt == null || now.isBefore(openAt)) {
             return false;
         }
         if (now.isBefore(openAt.plus(window))) {
             return true;
         }
-        return !isDrained(schedule.getId());
+        return !isDrained(schedule.scheduleId());
     }
 
     // 운영 시간이 지난 회차의 줄이 비었는지. Redis가 응답하지 않으면 남은 사람이 있는지 알 수 없으므로
@@ -97,10 +101,14 @@ public class BookingQueueService {
 
     // 줄 서기. 이미 서 있거나 입장한 회원이면 지금 상태를 그대로 돌려줌
     public QueueStatusDto join(Schedule schedule, Long memberId, LocalDateTime now) {
+        return join(QueueOpening.of(schedule), memberId, now);
+    }
+
+    public QueueStatusDto join(QueueOpening schedule, Long memberId, LocalDateTime now) {
         if (!isQueueActive(schedule, now)) {
             return status(schedule, memberId, now);
         }
-        Long scheduleId = schedule.getId();
+        Long scheduleId = schedule.scheduleId();
         return withRedis(() -> {
             redis.execute(JOIN_SCRIPT, List.of(waitingKey(scheduleId), admittedKey(scheduleId, memberId)),
                     memberId.toString(), String.valueOf(System.currentTimeMillis()));
@@ -111,13 +119,17 @@ public class BookingQueueService {
 
     // 내 순번 (대기 화면이 주기적으로 물어봄)
     public QueueStatusDto status(Schedule schedule, Long memberId, LocalDateTime now) {
-        if (schedule.isBeforeBookingOpen(now)) {
-            return QueueStatusDto.notOpen(schedule.getBookingOpenAt());
+        return status(QueueOpening.of(schedule), memberId, now);
+    }
+
+    public QueueStatusDto status(QueueOpening schedule, Long memberId, LocalDateTime now) {
+        if (schedule.isBeforeOpen(now)) {
+            return QueueStatusDto.notOpen(schedule.bookingOpenAt());
         }
         if (!isQueueActive(schedule, now)) {
             return QueueStatusDto.noQueue();
         }
-        Long scheduleId = schedule.getId();
+        Long scheduleId = schedule.scheduleId();
         return withRedis(() -> {
             activeScheduleIds.add(scheduleId);
             return queueStatus(scheduleId, memberId);
