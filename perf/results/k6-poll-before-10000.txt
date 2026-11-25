@@ -1,0 +1,433 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: -
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 3300 max VUs, 1m30s max duration (incl. graceful stop):
+              * book: 5.00 iterations/s for 1m0s (maxVUs: 50-300, exec: book, gracefulStop: 30s)
+              * poll: 5000.00 iterations/s for 1m0s (maxVUs: 500-3000, exec: poll, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+Run    [ 100% ] setup()
+book   [   0% ]
+poll   [   0% ]
+
+running (0m07.0s), 0510/0563 VUs, 330 complete and 0 interrupted iterations
+book   [   0% ] 000/050 VUs    0m00.2s/1m0s  5.00 iters/s
+poll   [   0% ] 0510/0513 VUs  0m00.2s/1m0s  5000.00 iters/s
+
+running (0m08.0s), 1108/1158 VUs, 3254 complete and 0 interrupted iterations
+book   [   2% ] 002/050 VUs    0m01.2s/1m0s  5.00 iters/s
+poll   [   2% ] 1106/1108 VUs  0m01.2s/1m0s  5000.00 iters/s
+
+running (0m09.0s), 1662/1711 VUs, 6467 complete and 0 interrupted iterations
+book   [   4% ] 003/050 VUs    0m02.2s/1m0s  5.00 iters/s
+poll   [   4% ] 1659/1661 VUs  0m02.2s/1m0s  5000.00 iters/s
+
+running (0m10.0s), 2195/2242 VUs, 9659 complete and 0 interrupted iterations
+book   [   5% ] 003/050 VUs    0m03.2s/1m0s  5.00 iters/s
+poll   [   5% ] 2192/2192 VUs  0m03.2s/1m0s  5000.00 iters/s
+
+running (0m11.0s), 2820/2866 VUs, 12687 complete and 0 interrupted iterations
+book   [   7% ] 004/050 VUs    0m04.2s/1m0s  5.00 iters/s
+poll   [   7% ] 2816/2816 VUs  0m04.2s/1m0s  5000.00 iters/s
+time="2026-11-24T16:39:37Z" level=warning msg="Insufficient VUs, reached 3000 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=poll
+
+running (0m12.0s), 3004/3050 VUs, 15995 complete and 0 interrupted iterations
+book   [   9% ] 004/050 VUs    0m05.2s/1m0s  5.00 iters/s
+poll   [   9% ] 3000/3000 VUs  0m05.2s/1m0s  5000.00 iters/s
+
+running (0m13.0s), 3001/3050 VUs, 19696 complete and 0 interrupted iterations
+book   [  10% ] 004/050 VUs    0m06.2s/1m0s  5.00 iters/s
+poll   [  10% ] 2997/3000 VUs  0m06.2s/1m0s  5000.00 iters/s
+
+running (0m14.0s), 3007/3050 VUs, 23457 complete and 0 interrupted iterations
+book   [  12% ] 007/050 VUs    0m07.2s/1m0s  5.00 iters/s
+poll   [  12% ] 3000/3000 VUs  0m07.2s/1m0s  5000.00 iters/s
+
+running (0m15.0s), 3008/3050 VUs, 27010 complete and 0 interrupted iterations
+book   [  14% ] 009/050 VUs    0m08.2s/1m0s  5.00 iters/s
+poll   [  14% ] 2999/3000 VUs  0m08.2s/1m0s  5000.00 iters/s
+
+running (0m16.0s), 3009/3050 VUs, 30598 complete and 0 interrupted iterations
+book   [  15% ] 009/050 VUs    0m09.2s/1m0s  5.00 iters/s
+poll   [  15% ] 3000/3000 VUs  0m09.2s/1m0s  5000.00 iters/s
+
+running (0m17.0s), 3009/3050 VUs, 33973 complete and 0 interrupted iterations
+book   [  17% ] 009/050 VUs    0m10.2s/1m0s  5.00 iters/s
+poll   [  17% ] 3000/3000 VUs  0m10.2s/1m0s  5000.00 iters/s
+
+running (0m18.0s), 3007/3050 VUs, 37611 complete and 0 interrupted iterations
+book   [  19% ] 008/050 VUs    0m11.2s/1m0s  5.00 iters/s
+poll   [  19% ] 2998/3000 VUs  0m11.2s/1m0s  5000.00 iters/s
+
+running (0m19.0s), 3008/3050 VUs, 41251 complete and 0 interrupted iterations
+book   [  20% ] 009/050 VUs    0m12.2s/1m0s  5.00 iters/s
+poll   [  20% ] 2999/3000 VUs  0m12.2s/1m0s  5000.00 iters/s
+
+running (0m20.0s), 3002/3050 VUs, 45035 complete and 0 interrupted iterations
+book   [  22% ] 008/050 VUs    0m13.2s/1m0s  5.00 iters/s
+poll   [  22% ] 2993/3000 VUs  0m13.2s/1m0s  5000.00 iters/s
+
+running (0m21.0s), 3005/3050 VUs, 48729 complete and 0 interrupted iterations
+book   [  24% ] 007/050 VUs    0m14.2s/1m0s  5.00 iters/s
+poll   [  24% ] 2998/3000 VUs  0m14.2s/1m0s  5000.00 iters/s
+
+running (0m22.0s), 3004/3050 VUs, 52493 complete and 0 interrupted iterations
+book   [  25% ] 006/050 VUs    0m15.2s/1m0s  5.00 iters/s
+poll   [  25% ] 2998/3000 VUs  0m15.2s/1m0s  5000.00 iters/s
+
+running (0m23.0s), 3005/3050 VUs, 56151 complete and 0 interrupted iterations
+book   [  27% ] 006/050 VUs    0m16.2s/1m0s  5.00 iters/s
+poll   [  27% ] 2999/3000 VUs  0m16.2s/1m0s  5000.00 iters/s
+
+running (0m24.0s), 3003/3050 VUs, 59892 complete and 0 interrupted iterations
+book   [  29% ] 006/050 VUs    0m17.2s/1m0s  5.00 iters/s
+poll   [  29% ] 2997/3000 VUs  0m17.2s/1m0s  5000.00 iters/s
+
+running (0m25.0s), 3008/3050 VUs, 63563 complete and 0 interrupted iterations
+book   [  30% ] 009/050 VUs    0m18.2s/1m0s  5.00 iters/s
+poll   [  30% ] 2999/3000 VUs  0m18.2s/1m0s  5000.00 iters/s
+
+running (0m26.0s), 3005/3050 VUs, 67267 complete and 0 interrupted iterations
+book   [  32% ] 006/050 VUs    0m19.2s/1m0s  5.00 iters/s
+poll   [  32% ] 2999/3000 VUs  0m19.2s/1m0s  5000.00 iters/s
+
+running (0m27.0s), 3006/3050 VUs, 70876 complete and 0 interrupted iterations
+book   [  34% ] 006/050 VUs    0m20.2s/1m0s  5.00 iters/s
+poll   [  34% ] 3000/3000 VUs  0m20.2s/1m0s  5000.00 iters/s
+
+running (0m28.0s), 3007/3050 VUs, 74326 complete and 0 interrupted iterations
+book   [  35% ] 007/050 VUs    0m21.2s/1m0s  5.00 iters/s
+poll   [  35% ] 3000/3000 VUs  0m21.2s/1m0s  5000.00 iters/s
+
+running (0m29.0s), 3006/3050 VUs, 78156 complete and 0 interrupted iterations
+book   [  37% ] 007/050 VUs    0m22.2s/1m0s  5.00 iters/s
+poll   [  37% ] 2999/3000 VUs  0m22.2s/1m0s  5000.00 iters/s
+
+running (0m30.0s), 3006/3050 VUs, 81907 complete and 0 interrupted iterations
+book   [  39% ] 006/050 VUs    0m23.2s/1m0s  5.00 iters/s
+poll   [  39% ] 3000/3000 VUs  0m23.2s/1m0s  5000.00 iters/s
+
+running (0m31.0s), 3006/3050 VUs, 85694 complete and 0 interrupted iterations
+book   [  40% ] 006/050 VUs    0m24.2s/1m0s  5.00 iters/s
+poll   [  40% ] 3000/3000 VUs  0m24.2s/1m0s  5000.00 iters/s
+
+running (0m32.0s), 3006/3050 VUs, 89479 complete and 0 interrupted iterations
+book   [  42% ] 006/050 VUs    0m25.2s/1m0s  5.00 iters/s
+poll   [  42% ] 3000/3000 VUs  0m25.2s/1m0s  5000.00 iters/s
+
+running (0m33.0s), 3006/3050 VUs, 93150 complete and 0 interrupted iterations
+book   [  44% ] 008/050 VUs    0m26.2s/1m0s  5.00 iters/s
+poll   [  44% ] 2998/3000 VUs  0m26.2s/1m0s  5000.00 iters/s
+
+running (0m34.0s), 3005/3050 VUs, 96915 complete and 0 interrupted iterations
+book   [  45% ] 006/050 VUs    0m27.2s/1m0s  5.00 iters/s
+poll   [  45% ] 2999/3000 VUs  0m27.2s/1m0s  5000.00 iters/s
+
+running (0m35.0s), 3005/3050 VUs, 100477 complete and 0 interrupted iterations
+book   [  47% ] 006/050 VUs    0m28.2s/1m0s  5.00 iters/s
+poll   [  47% ] 2999/3000 VUs  0m28.2s/1m0s  5000.00 iters/s
+
+running (0m36.0s), 3006/3050 VUs, 104277 complete and 0 interrupted iterations
+book   [  49% ] 006/050 VUs    0m29.2s/1m0s  5.00 iters/s
+poll   [  49% ] 2999/3000 VUs  0m29.2s/1m0s  5000.00 iters/s
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:02Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:03Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+
+running (0m37.0s), 3002/3050 VUs, 108043 complete and 0 interrupted iterations
+book   [  50% ] 005/050 VUs    0m30.2s/1m0s  5.00 iters/s
+poll   [  50% ] 2997/3000 VUs  0m30.2s/1m0s  5000.00 iters/s
+
+running (0m38.0s), 3005/3050 VUs, 111805 complete and 0 interrupted iterations
+book   [  52% ] 006/050 VUs    0m31.2s/1m0s  5.00 iters/s
+poll   [  52% ] 2999/3000 VUs  0m31.2s/1m0s  5000.00 iters/s
+
+running (0m39.0s), 3007/3050 VUs, 115457 complete and 0 interrupted iterations
+book   [  54% ] 007/050 VUs    0m32.2s/1m0s  5.00 iters/s
+poll   [  54% ] 3000/3000 VUs  0m32.2s/1m0s  5000.00 iters/s
+
+running (0m40.0s), 3005/3050 VUs, 119280 complete and 0 interrupted iterations
+book   [  55% ] 007/050 VUs    0m33.2s/1m0s  5.00 iters/s
+poll   [  55% ] 2998/3000 VUs  0m33.2s/1m0s  5000.00 iters/s
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:06Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+
+running (0m41.0s), 3004/3050 VUs, 122949 complete and 0 interrupted iterations
+book   [  57% ] 006/050 VUs    0m34.2s/1m0s  5.00 iters/s
+poll   [  57% ] 2998/3000 VUs  0m34.2s/1m0s  5000.00 iters/s
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10029/queue/me\": dial: i/o timeout"
+time="2026-11-24T16:40:07Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10030/seats?page=0&size=100\": dial: i/o timeout"
+
+running (0m42.0s), 3005/3050 VUs, 126630 complete and 0 interrupted iterations
+book   [  59% ] 005/050 VUs    0m35.2s/1m0s  5.00 iters/s
+poll   [  59% ] 3000/3000 VUs  0m35.2s/1m0s  5000.00 iters/s
+
+running (0m43.0s), 3006/3050 VUs, 130441 complete and 0 interrupted iterations
+book   [  60% ] 006/050 VUs    0m36.2s/1m0s  5.00 iters/s
+poll   [  60% ] 3000/3000 VUs  0m36.2s/1m0s  5000.00 iters/s
+time="2026-11-24T16:40:09Z" level=warning msg="Request Failed" error="Get \"http://host.docker.internal:8081/api/v1/schedules/10030/seats?page=0&size=100\": dial: i/o timeout"
+
+running (0m44.0s), 3003/3050 VUs, 134051 complete and 0 interrupted iterations
+book   [  62% ] 006/050 VUs    0m37.2s/1m0s  5.00 iters/s
+poll   [  62% ] 2998/3000 VUs  0m37.2s/1m0s  5000.00 iters/s
+
+running (0m45.0s), 3004/3050 VUs, 137908 complete and 0 interrupted iterations
+book   [  64% ] 005/050 VUs    0m38.2s/1m0s  5.00 iters/s
+poll   [  64% ] 2999/3000 VUs  0m38.2s/1m0s  5000.00 iters/s
+
+running (0m46.0s), 3004/3050 VUs, 141622 complete and 0 interrupted iterations
+book   [  65% ] 004/050 VUs    0m39.2s/1m0s  5.00 iters/s
+poll   [  65% ] 3000/3000 VUs  0m39.2s/1m0s  5000.00 iters/s
+
+running (0m47.0s), 3003/3050 VUs, 145366 complete and 0 interrupted iterations
+book   [  67% ] 004/050 VUs    0m40.2s/1m0s  5.00 iters/s
+poll   [  67% ] 2999/3000 VUs  0m40.2s/1m0s  5000.00 iters/s
+
+running (0m48.0s), 3003/3050 VUs, 149122 complete and 0 interrupted iterations
+book   [  69% ] 004/050 VUs    0m41.2s/1m0s  5.00 iters/s
+poll   [  69% ] 2999/3000 VUs  0m41.2s/1m0s  5000.00 iters/s
+
+running (0m49.0s), 3001/3050 VUs, 152646 complete and 0 interrupted iterations
+book   [  70% ] 005/050 VUs    0m42.2s/1m0s  5.00 iters/s
+poll   [  70% ] 2996/3000 VUs  0m42.2s/1m0s  5000.00 iters/s
+
+running (0m50.0s), 3002/3050 VUs, 156230 complete and 0 interrupted iterations
+book   [  72% ] 006/050 VUs    0m43.2s/1m0s  5.00 iters/s
+poll   [  72% ] 2996/3000 VUs  0m43.2s/1m0s  5000.00 iters/s
+
+running (0m51.0s), 3004/3050 VUs, 160022 complete and 0 interrupted iterations
+book   [  74% ] 004/050 VUs    0m44.2s/1m0s  5.00 iters/s
+poll   [  74% ] 3000/3000 VUs  0m44.2s/1m0s  5000.00 iters/s
+
+running (0m52.0s), 3003/3050 VUs, 163784 complete and 0 interrupted iterations
+book   [  75% ] 003/050 VUs    0m45.2s/1m0s  5.00 iters/s
+poll   [  75% ] 2999/3000 VUs  0m45.2s/1m0s  5000.00 iters/s
+
+running (0m53.0s), 3003/3050 VUs, 167550 complete and 0 interrupted iterations
+book   [  77% ] 003/050 VUs    0m46.2s/1m0s  5.00 iters/s
+poll   [  77% ] 2999/3000 VUs  0m46.2s/1m0s  5000.00 iters/s
+
+running (0m54.0s), 3001/3050 VUs, 171255 complete and 0 interrupted iterations
+book   [  79% ] 003/050 VUs    0m47.2s/1m0s  5.00 iters/s
+poll   [  79% ] 2998/3000 VUs  0m47.2s/1m0s  5000.00 iters/s
+
+running (0m55.0s), 3004/3050 VUs, 175089 complete and 0 interrupted iterations
+book   [  80% ] 004/050 VUs    0m48.2s/1m0s  5.00 iters/s
+poll   [  80% ] 3000/3000 VUs  0m48.2s/1m0s  5000.00 iters/s
+
+running (0m56.0s), 3003/3050 VUs, 178655 complete and 0 interrupted iterations
+book   [  82% ] 004/050 VUs    0m49.2s/1m0s  5.00 iters/s
+poll   [  82% ] 2999/3000 VUs  0m49.2s/1m0s  5000.00 iters/s
+
+running (0m57.0s), 3001/3050 VUs, 182485 complete and 0 interrupted iterations
+book   [  84% ] 005/050 VUs    0m50.2s/1m0s  5.00 iters/s
+poll   [  84% ] 2996/3000 VUs  0m50.2s/1m0s  5000.00 iters/s
+
+running (0m58.0s), 3005/3050 VUs, 186132 complete and 0 interrupted iterations
+book   [  85% ] 005/050 VUs    0m51.2s/1m0s  5.00 iters/s
+poll   [  85% ] 3000/3000 VUs  0m51.2s/1m0s  5000.00 iters/s
+
+running (0m59.0s), 2995/3050 VUs, 189979 complete and 0 interrupted iterations
+book   [  87% ] 003/050 VUs    0m52.2s/1m0s  5.00 iters/s
+poll   [  87% ] 2992/3000 VUs  0m52.2s/1m0s  5000.00 iters/s
+
+running (1m00.0s), 3001/3050 VUs, 193599 complete and 0 interrupted iterations
+book   [  89% ] 003/050 VUs    0m53.2s/1m0s  5.00 iters/s
+poll   [  89% ] 2996/3000 VUs  0m53.2s/1m0s  5000.00 iters/s
+
+running (1m01.0s), 3004/3050 VUs, 197233 complete and 0 interrupted iterations
+book   [  90% ] 004/050 VUs    0m54.2s/1m0s  5.00 iters/s
+poll   [  90% ] 3000/3000 VUs  0m54.2s/1m0s  5000.00 iters/s
+
+running (1m02.0s), 3004/3050 VUs, 201013 complete and 0 interrupted iterations
+book   [  92% ] 004/050 VUs    0m55.2s/1m0s  5.00 iters/s
+poll   [  92% ] 2999/3000 VUs  0m55.2s/1m0s  5000.00 iters/s
+
+running (1m03.0s), 2997/3050 VUs, 204605 complete and 0 interrupted iterations
+book   [  94% ] 002/050 VUs    0m56.2s/1m0s  5.00 iters/s
+poll   [  94% ] 2995/3000 VUs  0m56.2s/1m0s  5000.00 iters/s
+
+running (1m04.0s), 3003/3050 VUs, 208453 complete and 0 interrupted iterations
+book   [  95% ] 003/050 VUs    0m57.2s/1m0s  5.00 iters/s
+poll   [  95% ] 3000/3000 VUs  0m57.2s/1m0s  5000.00 iters/s
+
+running (1m05.0s), 2996/3050 VUs, 212232 complete and 0 interrupted iterations
+book   [  97% ] 004/050 VUs    0m58.2s/1m0s  5.00 iters/s
+poll   [  97% ] 2992/3000 VUs  0m58.2s/1m0s  5000.00 iters/s
+
+running (1m06.0s), 3004/3050 VUs, 216071 complete and 0 interrupted iterations
+book   [  99% ] 004/050 VUs    0m59.2s/1m0s  5.00 iters/s
+poll   [  99% ] 3000/3000 VUs  0m59.2s/1m0s  5000.00 iters/s
+
+running (1m07.0s), 2208/3050 VUs, 219912 complete and 0 interrupted iterations
+book ↓ [ 100% ] 004/050 VUs    1m0s  5.00 iters/s
+poll ↓ [ 100% ] 2999/3000 VUs  1m0s  5000.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{api:poll}
+    ✓ 'p(95)<100000' p(95)=1.22s
+
+    http_req_duration{api:reserve}
+    ✓ 'p(95)<100000' p(95)=807.76ms
+
+    http_req_duration{api:seats}
+    ✓ 'p(95)<100000' p(95)=800.99ms
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 300     4.456585/s
+    checks_succeeded...................: 100.00% 300 out of 300
+    checks_failed......................: 0.00%   0 out of 300
+
+    ✓ reserve 201
+
+    CUSTOM
+    poll_failed.............................................................: 89     1.32212/s
+    poll_not_waiting........................................................: 794    11.795094/s
+    reserve_success.........................................................: 300    4.456585/s
+
+    HTTP
+    http_req_duration.......................................................: avg=736.06ms p(50)=785.86ms p(90)=1.17s    p(95)=1.22s    p(99)=1.61s    max=3.21s
+      { api:poll }..........................................................: avg=769.96ms p(50)=787.58ms p(90)=1.18s    p(95)=1.22s    p(99)=1.61s    max=3.21s
+      { api:reserve }.......................................................: avg=411.84ms p(50)=404.93ms p(90)=770.35ms p(95)=807.76ms p(99)=850.94ms max=1.25s
+      { api:seats }.........................................................: avg=421.88ms p(50)=398.5ms  p(90)=769.31ms p(95)=800.99ms p(99)=1.16s    max=1.26s
+      { expected_response:true }............................................: avg=736.35ms p(50)=785.87ms p(90)=1.17s    p(95)=1.22s    p(99)=1.61s    max=3.21s
+    http_req_failed.........................................................: 0.03%  91 out of 232429
+    http_reqs...............................................................: 232429 3452.798474/s
+
+    EXECUTION
+    dropped_iterations......................................................: 78181  1161.400847/s
+    iteration_duration......................................................: avg=788.96ms p(50)=787.78ms p(90)=1.18s    p(95)=1.22s    p(99)=1.61s    max=30.4s
+    iterations..............................................................: 222120 3299.655366/s
+    vus.....................................................................: 2208   min=0            max=3009
+    vus_max.................................................................: 3050   min=550          max=3050
+
+    NETWORK
+    data_received...........................................................: 112 MB 1.7 MB/s
+    data_sent...............................................................: 85 MB  1.3 MB/s
+
+
+
+
+running (1m07.3s), 0000/3050 VUs, 222120 complete and 0 interrupted iterations
+book ✓ [ 100% ] 000/050 VUs    1m0s  5.00 iters/s
+poll ✓ [ 100% ] 0000/3000 VUs  1m0s  5000.00 iters/s
+
+== schedule queue=10029 book=10030 waiters=10000
+db_before: Com_select=572539 Questions=1686625 
+db_after:  Com_select=794654 Questions=2349260 
+elapsed_s: 61
