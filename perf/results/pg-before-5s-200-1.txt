@@ -14,3 +14,5 @@
 status	count(*)
 CONFIRMED	3000
 PROCESSING	1000
+-- 앱 로그의 결과 모름 원인 (11-30 확인): Pending acquire queue 가득 참 797건 + Windows 로컬 연결 중단("현재 연결은 사용자의 호스트 시스템의 소프트웨어에 의해 중단") 203건
+   둘 다 가짜 PG까지 도달하지 않음(가짜 PG 승인 수 3000 = 201 수). 2·3회차는 1000건 모두 Pending acquire queue
