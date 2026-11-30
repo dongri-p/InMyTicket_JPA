@@ -1,0 +1,9 @@
+== batch before-1000: PENDING 1000건 (예약당 좌석 1개, 11분 전 생성)
+db_before: Com_select=7192 Com_update=4307 Questions=20558 
+db_after:  Com_select=10172 Com_update=6307 Questions=25470 
+first_seen	max_trx_age_s	max_rows_locked	first_release	all_released	last_t
+2026-11-30 11:47:45.580867	1.606034	1025	2026-11-30 11:47:46.606124	2026-11-30 11:47:46.606124	2026-11-30 11:47:50.599648
+-- 시간별 (초 단위 첫 행)
+sec	trx_age	rows_locked	released	pending
+11:47:45	0.99	1000	0	1000
+11:47:46	1.61	1025	1000	1000

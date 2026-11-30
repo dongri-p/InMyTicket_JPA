@@ -1,0 +1,34 @@
+== batch before-20000: PENDING 20000건 (예약당 좌석 1개, 11분 전 생성)
+db_before: Com_select=25166 Com_update=16309 Questions=50429 
+db_after:  Com_select=54890 Com_update=25953 Questions=89629 
+first_seen	max_trx_age_s	max_rows_locked	first_release	all_released	last_t
+2026-11-30 11:48:51.080074	14.147126	1319935	NULL	NULL	2026-11-30 11:49:04.147211
+-- 시간별 (초 단위 첫 행)
+sec	trx_age	rows_locked	released	pending
+11:48:51	1.99	1319935	0	20000
+11:48:52	2.89	1319935	0	20000
+11:48:53	3.8	1319935	0	20000
+11:48:54	4.92	1319935	0	20000
+11:48:55	5.82	1319935	0	20000
+11:48:56	6.95	1319935	0	20000
+11:48:57	7.84	1319935	0	20000
+11:48:58	8.97	1319935	0	20000
+11:48:59	9.87	1319935	0	20000
+11:49:00	10.99	1319935	0	20000
+11:49:01	11.9	1319935	0	20000
+11:49:02	12.8	1319935	0	20000
+11:49:03	13.92	1319935	0	20000
+11:49:04	14.15	1319935	0	20000
+
+== 직접 확인 (관찰 프로시저 exp_watch가 INSERT...SELECT의 공유 락 때문에 만료 트랜잭션 좌석 락에 막혀 Lock wait timeout으로 중간 종료됨)
+- 만료 트랜잭션: 약 300초 열려 있음 (innodb_trx age 84s -> 150s -> 171s -> 300s 마지막 관찰), trx_rows_locked 최대 1,331,477, trx_rows_modified 39,746까지 증가 후 커밋
+- 앱 로그: "결제 미완료로 20000건의 예약을 자동 취소했습니다" (기준 시각 20:38:50 -> 로그 20:53:52 KST)
+- 배치 중 다른 요청:
+  - 상관없는 CONFIRMED 예약 select ... for update (lock_wait_timeout=3): ERROR 1213 Deadlock
+  - reservation INSERT (lock_wait_timeout=3): ERROR 1205 Lock wait timeout
+  - 예매 API POST /api/v1/reservations (대기열 없는 다른 회차의 빈 좌석 3542000): 50.36초 뒤 HTTP 500 INTERNAL_ERROR (Lock wait timeout exceeded)
+- 원인: findByIdInWithLock의 IN 목록이 커지면 실행 계획이 range -> index(PRIMARY 전체 1,304,441행)로 바뀜
+  - EXPLAIN: 5,000개 range rows=5000 / 20,000개 index rows=1304441
+  - 경계: 14,843개 range, 15,077개 전체 스캔
+  - Warning 3170: Memory capacity of 8388608 bytes for 'range_optimizer_max_mem_size' exceeded. Range optimization was not done for this query.
+  - FOR UPDATE가 훑은 모든 행(+ 갭)에 락 -> 사실상 reservation 테이블 락, 새 예약 INSERT까지 막힘
