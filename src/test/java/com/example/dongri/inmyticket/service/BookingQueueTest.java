@@ -79,6 +79,7 @@ public class BookingQueueTest {
         QueueStatusDto cStatus = bookingQueueService.status(schedule, c.getId(), now);
         Assertions.assertEquals("WAITING", cStatus.state());
         Assertions.assertEquals(1L, cStatus.position());
+        Assertions.assertEquals(2L, cStatus.nextPollSeconds());   // 입장 직전이라 2초마다
 
         // 입장한 A는 예매 성공, 입장한 회원이 다시 줄을 서도 입장 상태 유지
         Assertions.assertNotNull(reservationService.reserve(a.getId(), seat.getId()));

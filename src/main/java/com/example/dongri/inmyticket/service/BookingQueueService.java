@@ -176,7 +176,8 @@ public class BookingQueueService {
         Long rank = redis.opsForZSet().rank(waitingKey(scheduleId), memberId.toString());
         if (rank != null) {
             long position = rank + 1;
-            return QueueStatusDto.waiting(position, (position + admitPerSecond - 1) / admitPerSecond);
+            long estimatedWaitSeconds = (position + admitPerSecond - 1) / admitPerSecond;
+            return QueueStatusDto.waiting(position, estimatedWaitSeconds, nextPollSeconds(estimatedWaitSeconds));
         }
         Long ttlSeconds = redis.getExpire(admittedKey(scheduleId, memberId));
         if (ttlSeconds != null && ttlSeconds > 0) {
@@ -184,6 +185,20 @@ public class BookingQueueService {
         }
         // 줄에 없고 입장 허가도 없음 (아직 안 섰거나, 입장 시간이 지남) - 화면이 다시 줄을 세움
         return QueueStatusDto.notInQueue();
+    }
+
+    // 대기 화면이 다음에 순번을 물어볼 때까지의 간격. 모두 2초마다 물으면 대기자 수 / 2만큼 초당 요청이 옴(1만 명이면 5,000건)
+    // 입장은 앞에서부터라 예상 대기가 긴 사람은 몇 초 늦게 물어봐도 순번 숫자가 조금 덜 자주 바뀔 뿐 입장이 늦어지지 않음.
+    // 예상 대기가 줄어들면 간격도 짧아져 입장 직전(10초 이내)에는 2초마다 물어봄 -> 입장을 알게 되는 지연은 그대로 2초 안
+    // (예상 대기는 이 서버의 입장 속도 기준. 서버가 여러 대면 입장이 더 빨라 예상보다 일찍 입장할 수 있음 - 그래도 입장 TTL 안)
+    static long nextPollSeconds(long estimatedWaitSeconds) {
+        if (estimatedWaitSeconds <= 10) {
+            return 2;
+        }
+        if (estimatedWaitSeconds <= 60) {
+            return 5;
+        }
+        return 10;
     }
 
     // 대기열 운영 중 Redis가 응답하지 않으면 503 (대기열을 건너뛰고 예매를 열어 주지는 않음)
