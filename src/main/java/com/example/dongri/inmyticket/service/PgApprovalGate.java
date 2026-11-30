@@ -19,8 +19,8 @@ public class PgApprovalGate {
     private final Semaphore slots;
     private final long waitMillis;
 
-    public PgApprovalGate(@Value("${payment.pg-max-concurrent-approvals:400}") int maxConcurrent,
-            @Value("${payment.pg-approval-wait-ms:5000}") long waitMillis) {
+    public PgApprovalGate(@Value("${payment.pg-max-concurrent-approvals:450}") int maxConcurrent,
+            @Value("${payment.pg-approval-wait-ms:10000}") long waitMillis) {
         this.slots = new Semaphore(maxConcurrent, true);   // 먼저 기다린 사람부터
         this.waitMillis = waitMillis;
     }
