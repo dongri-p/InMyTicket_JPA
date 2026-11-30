@@ -30,6 +30,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query("select r from Reservation r where r.id in :ids order by r.id")
     List<Reservation> findByIdInWithLock(@Param("ids") List<Long> ids);
 
+    // 예약들의 좌석 id (자동 만료가 묶음 단위로 좌석 락을 한 번에 잡으려고 씀)
+    @Query("select t.seat.id from Ticket t where t.reservation.id in :reservationIds")
+    List<Long> findSeatIdsByReservationIds(@Param("reservationIds") List<Long> reservationIds);
+
     // 결제 없이 일정 시간 이상 방치된 PENDING 예약 id 조회 (자동 해제 스케줄러용)
     // 엔티티가 아닌 id만 조회하는 이유: 후보를 엔티티로 읽으면 영속성 컨텍스트에 캐시되고, 이후 findByIdInWithLock이
     // DB에서 최신 행을 읽어와도 이미 관리 중인 엔티티를 덮어쓰지 않음 -> 그 사이 결제가 확정돼도 PENDING으로 보여

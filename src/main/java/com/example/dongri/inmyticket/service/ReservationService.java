@@ -7,8 +7,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import com.example.dongri.inmyticket.domain.BusinessException;
 import com.example.dongri.inmyticket.domain.CancelFeePolicy;
@@ -28,8 +32,10 @@ import com.example.dongri.inmyticket.repository.ReservationRepository;
 import com.example.dongri.inmyticket.repository.SeatRepository;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 
+@Slf4j
 @Service
 @Transactional(readOnly = true)
 
@@ -40,6 +46,12 @@ public class ReservationService {
     private final MemberRepository memberRepository;
     private final SeatRepository seatRepository;
     private final BookingQueueService bookingQueueService;
+    private final PlatformTransactionManager transactionManager;
+
+    // 자동 만료를 한 트랜잭션에서 처리할 예약 수. 한 번에 다 하면 IN 목록이 커져(약 15,000개 이상) MySQL이 범위 조회를 포기하고
+    // 예약 테이블 전체를 훑으며 FOR UPDATE로 전부 잠금 -> 만료와 상관없는 예매(새 예약 INSERT)까지 끝날 때까지 막힘
+    @Value("${reservation.expire-chunk-size:500}")
+    private int expireChunkSize;
 
     // 예매 오픈 전 안내 문구의 시각 형식 (예: 10월 30일 20:00)
     private static final DateTimeFormatter OPEN_AT_FORMAT = DateTimeFormatter.ofPattern("M월 d일 HH:mm");
@@ -307,32 +319,62 @@ public class ReservationService {
     }
 
     // 결제 없이 일정 시간 이상 방치된 PENDING 예약들을 찾아 좌석을 회수 (스케줄러 전용, 소유자 검증/공연 시작 제한 없음)
-    @Transactional
+    // - 후보 id를 expireChunkSize건씩 끊어 묶음마다 트랜잭션을 따로 엶: 락을 짧게 잡고, 좌석도 묶음 단위로 바로 돌아옴
+    // - 한 묶음이 실패하면 그 묶음만 한 건씩 다시 처리해, 문제 있는 예약 하나 때문에 나머지 만료가 매번 통째로 롤백되지 않게 함
+    // 바깥은 트랜잭션 없이 돌고(클래스 기본 readOnly 트랜잭션을 쓰지 않음) 묶음마다 TransactionTemplate으로 쓰기 트랜잭션을 엶
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public int expireStalePendingReservations(LocalDateTime cutoff) {
 
         List<Long> candidateIds = reservationRepository.findIdsByStatusAndReservedAtBefore(ReservationStatus.PENDING, cutoff);
-        if (candidateIds.isEmpty()) {
+        int expiredCount = 0;
+        for (int from = 0; from < candidateIds.size(); from += expireChunkSize) {
+            expiredCount += expireIsolated(candidateIds.subList(from, Math.min(from + expireChunkSize, candidateIds.size())));
+        }
+        return expiredCount;
+    }
+
+    private int expireIsolated(List<Long> reservationIds) {
+        try {
+            Integer expired = new TransactionTemplate(transactionManager).execute(status -> expirePendingChunk(reservationIds));
+            return expired == null ? 0 : expired;
+        } catch (RuntimeException e) {
+            if (reservationIds.size() == 1) {
+                log.warn("예약(id={}) 자동 만료 실패 - 다음 주기에 다시 시도. 원인={}", reservationIds.get(0), e.toString());
+                return 0;
+            }
+            log.warn("자동 만료 묶음({}건, id {}~) 실패 - 한 건씩 다시 처리. 원인={}", reservationIds.size(), reservationIds.get(0), e.toString());
+            int expired = 0;
+            for (Long reservationId : reservationIds) {
+                expired += expireIsolated(List.of(reservationId));
+            }
+            return expired;
+        }
+    }
+
+    // 한 묶음: 예약 락 -> 상태 재확인 -> 좌석 락(묶음 전체 한 번) -> 회수. 락 순서는 예약 -> 좌석, 각각 id 오름차순 (취소 흐름과 같음)
+    private int expirePendingChunk(List<Long> reservationIds) {
+        // 후보 조회는 락 없이 했으므로, 실제 처리 직전에 락을 걸고 상태를 재확인 (그 사이 결제/취소가 먼저 끝났을 수 있음)
+        // 후보를 id로만 받았기 때문에 여기서 엔티티가 처음 로딩되어, 재확인이 캐시된 옛 상태가 아닌 최신 상태로 이뤄짐
+        List<Reservation> pending = reservationRepository.findByIdInWithLock(reservationIds).stream()
+                .filter(reservation -> reservation.getStatus() == ReservationStatus.PENDING)
+                .collect(Collectors.toList());
+        if (pending.isEmpty()) {
             return 0;
         }
 
-        // 후보 조회는 락 없이 했으므로, 실제 처리 직전에 한 번에 락을 걸고 상태를 재확인
-        // (그 사이 결제/취소가 먼저 끝났을 수 있음). 후보마다 개별 조회하던 N+1을
-        // IN 절 일괄 조회로 대체 (cancel 흐름의 좌석 락과 동일한 패턴)
-        // 후보를 id로만 받았기 때문에 여기서 엔티티가 처음 로딩되어, 재확인이 캐시된 옛 상태가 아닌 최신 상태로 이뤄짐
-        List<Reservation> lockedReservations = reservationRepository.findByIdInWithLock(candidateIds);
-
-        int expiredCount = 0;
-        for (Reservation reservation : lockedReservations) {
-            if (reservation.getStatus() != ReservationStatus.PENDING) {
-                continue;
-            }
-
-            releaseSeats(lockReservedSeats(reservation));
-            reservation.setStatus(ReservationStatus.CANCELLED);
-            expiredCount++;
+        // 예약마다 티켓을 지연 로딩하고 좌석 락을 따로 잡던 것(예약당 쿼리 2번)을 묶음당 한 번씩으로
+        List<Long> seatIds = reservationRepository.findSeatIdsByReservationIds(
+                pending.stream().map(Reservation::getId).collect(Collectors.toList()));
+        List<Seat> seats = seatRepository.findByIdInWithLock(seatIds);
+        if (seats.size() != seatIds.size()) {
+            throw new BusinessException(ErrorCode.INTERNAL_ERROR, "예약의 좌석 정보가 올바르지 않습니다. 첫 예약 id=" + pending.get(0).getId());
         }
 
-        return expiredCount;
+        releaseSeats(seats);
+        for (Reservation reservation : pending) {
+            reservation.setStatus(ReservationStatus.CANCELLED);
+        }
+        return pending.size();
     }
 
     // 예약에 속한 좌석들을 한 번에 비관적 락으로 조회
