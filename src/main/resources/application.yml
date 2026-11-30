@@ -59,6 +59,13 @@ reservation:
   # 자동 회수 스케줄러 실행 주기(ms)
   expiration-check-interval-ms: 60000
 
+payment:
+  # PG 승인 요청을 동시에 이만큼까지만 보냄. HTTP 클라이언트 연결 풀(Reactor Netty 기본 500)보다 작게 둬서
+  # 풀 안에서 줄 서다 거절·타임아웃되는 일(= PG에 안 갔는데 결과 모름으로 남는 일)이 없게 하고, 나머지 연결은 환불·조회용으로 남김
+  pg-max-concurrent-approvals: 400
+  # 자리가 없을 때 기다리는 최대 시간(ms). 넘기면 PG에 보내지 않고 "몰려서 못 함, 청구 없음"으로 돌려보냄
+  pg-approval-wait-ms: 5000
+
 booking-queue:
   # 예매 오픈 시각부터 이 시간(분) 동안 대기열을 운영 (오픈 직후 몰리는 요청만 흘려보내고, 그 뒤엔 바로 예매)
   window-minutes: 30

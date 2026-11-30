@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.dongri.inmyticket.domain.BusinessException;
@@ -30,14 +31,23 @@ public class PaymentService {
     private final ReservationService reservationService;
     private final Map<PgProvider, PgClient> pgClients = new EnumMap<>(PgProvider.class);
     private final PaymentRepository paymentRepository;
+    private final PgApprovalGate pgApprovalGate;
 
     // 등록된 PG(토스, 데모)를 종류별로 찾아 쓸 수 있게 모아 둠
+    @Autowired
     public PaymentService(PaymentApprovalService paymentApprovalService, ReservationService reservationService,
-            List<PgClient> pgClients, PaymentRepository paymentRepository) {
+            List<PgClient> pgClients, PaymentRepository paymentRepository, PgApprovalGate pgApprovalGate) {
         this.paymentApprovalService = paymentApprovalService;
         this.reservationService = reservationService;
         pgClients.forEach(pgClient -> this.pgClients.put(pgClient.provider(), pgClient));
         this.paymentRepository = paymentRepository;
+        this.pgApprovalGate = pgApprovalGate;
+    }
+
+    // 동시 승인 제한 없이 쓰는 단위 테스트용
+    public PaymentService(PaymentApprovalService paymentApprovalService, ReservationService reservationService,
+            List<PgClient> pgClients, PaymentRepository paymentRepository) {
+        this(paymentApprovalService, reservationService, pgClients, paymentRepository, PgApprovalGate.unlimited());
     }
 
     private PgClient pgClient(PgProvider provider) {
@@ -98,6 +108,14 @@ public class PaymentService {
             return alreadyPaid.get();
         }
 
+        // PG 승인 자리부터 얻음. 몰려서 못 얻으면 예약을 PROCESSING으로 바꾸기 전에 PG_BUSY로 끝남 (청구 없음, 바로 재시도 가능)
+        try (PgApprovalGate.Slot slot = pgApprovalGate.enter()) {
+            return approveWithPg(memberId, reservationId, provider, pgClient, paymentKey, orderId, amount);
+        }
+    }
+
+    private Long approveWithPg(Long memberId, Long reservationId, PgProvider provider, PgClient pgClient,
+            String paymentKey, String orderId, int amount) {
         // 0. 긴 PG 통신에 들어가기 전, 예약을 PROCESSING으로 전환해 자동만료 스케줄러가
         // 결제 진행 중인 예약을 건드리지 못하게 함. 결제창 금액이 예약 금액과 같은지도 여기서 확인
         reservationService.beginPaymentProcessing(memberId, reservationId, amount, paymentKey, provider);
