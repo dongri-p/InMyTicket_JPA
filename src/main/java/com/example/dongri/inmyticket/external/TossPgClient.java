@@ -1,5 +1,6 @@
 package com.example.dongri.inmyticket.external;
 
+import java.net.ConnectException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
@@ -81,10 +82,29 @@ public class TossPgClient implements PgClient {
 
     @Override
     public void approve(String paymentKey, String orderId, int amount) {
-        post("/v1/payments/confirm",
-                Map.of("paymentKey", paymentKey, "orderId", orderId, "amount", amount),
-                null, "결제 승인");
+        try {
+            post("/v1/payments/confirm",
+                    Map.of("paymentKey", paymentKey, "orderId", orderId, "amount", amount),
+                    null, "결제 승인");
+        } catch (BusinessException e) {
+            // 연결 단계에서 실패(연결 거부·연결 타임아웃)하면 요청을 한 바이트도 보내지 않았으므로 승인됐을 리 없음.
+            // 결과 모름(PROCESSING)으로 두지 않고 청구 없는 실패로 돌려서, 예약을 PENDING으로 되돌리고 바로 다시 결제하게 함
+            if (e.getErrorCode() == ErrorCode.PG_UNAVAILABLE && isConnectFailure(e)) {
+                throw new BusinessException(ErrorCode.PG_NOT_REACHED, ErrorCode.PG_NOT_REACHED.getMessage(), e);
+            }
+            throw e;
+        }
         log.info("토스페이먼츠 결제 승인 완료. orderId={}", orderId);
+    }
+
+    // 원인 사슬에 ConnectException(Netty의 연결 거부·ConnectTimeoutException 포함)이 있으면 연결 전에 실패한 것
+    private static boolean isConnectFailure(Throwable e) {
+        for (Throwable cause = e; cause != null; cause = cause.getCause()) {
+            if (cause instanceof ConnectException) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
