@@ -6,9 +6,11 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
@@ -19,7 +21,10 @@ import com.example.dongri.inmyticket.domain.PgProvider;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
+import reactor.netty.http.client.HttpClient;
+import reactor.netty.resources.ConnectionProvider;
 
 // 토스페이먼츠 결제 승인/취소 API 연동 (테스트 키를 쓰면 결제창·승인 과정은 실제와 같고 청구만 되지 않음).
 // 결제창은 프론트에서 띄우고, 서버는 결제창이 돌려준 paymentKey·orderId·amount로 최종 승인(confirm)만 함.
@@ -31,21 +36,42 @@ public class TossPgClient implements PgClient {
     // 토스 권장 승인 응답 대기 시간은 길게 잡혀 있어서 넉넉히 둠. 넘기면 승인 여부를 모르는 상태로 보고 나중에 조회함
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
 
+    public static final int DEFAULT_MAX_CONNECTIONS = 1000;
+
     private final WebClient webClient;
     private final ObjectMapper objectMapper;
+    private final ConnectionProvider connectionProvider;
 
+    public TossPgClient(WebClient.Builder webClientBuilder, ObjectMapper objectMapper, String baseUrl, String secretKey) {
+        this(webClientBuilder, objectMapper, baseUrl, secretKey, DEFAULT_MAX_CONNECTIONS);
+    }
+
+    @Autowired
     public TossPgClient(
             WebClient.Builder webClientBuilder,
             ObjectMapper objectMapper,
             @Value("${toss.base-url}") String baseUrl,
-            @Value("${toss.secret-key}") String secretKey) {
+            @Value("${toss.secret-key}") String secretKey,
+            @Value("${toss.max-connections:" + DEFAULT_MAX_CONNECTIONS + "}") int maxConnections) {
         // 시크릿 키 뒤에 ':'을 붙여 base64로 인코딩한 Basic 인증 (토스 API 인증 방식)
         String encoded = Base64.getEncoder().encodeToString((secretKey + ":").getBytes(StandardCharsets.UTF_8));
-        this.webClient = webClientBuilder
+        // 토스 전용 연결 풀. 기본 WebClient는 앱 전체가 공유하는 풀(최대 500)을 써서, 토스 승인이 500건을 넘게 몰리면
+        // 줄을 서야 했고(실험 5에서 게이트를 450으로 둔 이유) KOPIS 호출과도 자리를 다퉜음.
+        // 승인 동시 수는 PgApprovalGate가 이 풀보다 작게 막고, 남는 연결은 환불·결제 조회가 씀
+        this.connectionProvider = ConnectionProvider.builder("toss")
+                .maxConnections(maxConnections)
+                .build();
+        this.webClient = webClientBuilder.clone()
+                .clientConnector(new ReactorClientHttpConnector(HttpClient.create(connectionProvider)))
                 .baseUrl(baseUrl)
                 .defaultHeader(HttpHeaders.AUTHORIZATION, "Basic " + encoded)
                 .build();
         this.objectMapper = objectMapper;
+    }
+
+    @PreDestroy
+    void closeConnections() {
+        connectionProvider.dispose();
     }
 
     @Override

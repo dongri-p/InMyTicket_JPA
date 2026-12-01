@@ -18,6 +18,7 @@ import com.example.dongri.inmyticket.repository.MemberRepository;
 import com.example.dongri.inmyticket.repository.ReservationRepository;
 import com.example.dongri.inmyticket.repository.ScheduleRepository;
 import com.example.dongri.inmyticket.service.PaymentService;
+import com.example.dongri.inmyticket.service.PgApprovalGate;
 import com.example.dongri.inmyticket.service.ReservationService;
 import com.example.dongri.inmyticket.support.TestFixtures;
 
@@ -70,5 +71,13 @@ public class PgApprovalGateTest {
         // 자리가 나면 같은 예약을 다시 결제할 수 있음
         Assertions.assertNotNull(pay(second, secondReservation));
         Assertions.assertEquals(ReservationStatus.CONFIRMED, reservationRepository.findById(secondReservation).orElseThrow().getStatus());
+    }
+
+    @Test
+    @DisplayName("승인 동시 제한이 토스 연결 풀보다 작지 않으면 기동을 막는다")
+    void limitNotBelowPool_failsAtStartup() {
+        Assertions.assertThrows(IllegalStateException.class, () -> new PgApprovalGate(1000, 0, 1000));
+        Assertions.assertThrows(IllegalStateException.class, () -> new PgApprovalGate(1200, 0, 1000));
+        Assertions.assertDoesNotThrow(() -> new PgApprovalGate(950, 0, 1000));
     }
 }

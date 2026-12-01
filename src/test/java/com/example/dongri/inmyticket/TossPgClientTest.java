@@ -19,6 +19,9 @@ import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 // 토스페이먼츠 API를 로컬 HTTP 서버로 흉내 내서, 요청 형식(경로·인증 헤더·본문)과 실패 응답 처리를 확인
@@ -142,6 +145,55 @@ public class TossPgClientTest {
         client.cancel("pay_key_1", "결제 반영 실패로 승인 취소", null);
 
         Assertions.assertNull(objectMapper.readTree(requestBody.get()).get("cancelAmount"));
+    }
+
+    @Test
+    @DisplayName("토스 승인은 공용 연결 풀(최대 500)에 묶이지 않고 600건을 동시에 보낸다")
+    void approve_usesOwnConnectionPool_beyondSharedDefault() throws Exception {
+        int requests = 600;
+        AtomicInteger inFlight = new AtomicInteger();
+        AtomicInteger maxInFlight = new AtomicInteger();
+        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 2048);
+        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+        server.createContext("/", exchange -> {
+            maxInFlight.accumulateAndGet(inFlight.incrementAndGet(), Math::max);
+            try {
+                exchange.getRequestBody().readAllBytes();
+                Thread.sleep(3000);   // 느린 PG: 응답 전에 다음 요청들이 쌓이게 함
+                byte[] body = "{\"status\":\"DONE\"}".getBytes(StandardCharsets.UTF_8);
+                exchange.sendResponseHeaders(200, body.length);
+                try (OutputStream out = exchange.getResponseBody()) {
+                    out.write(body);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                inFlight.decrementAndGet();
+            }
+        });
+        server.start();
+        TossPgClient client = new TossPgClient(WebClient.builder(), objectMapper,
+                "http://127.0.0.1:" + server.getAddress().getPort(), SECRET_KEY);
+
+        AtomicInteger failures = new AtomicInteger();
+        AtomicReference<String> firstFailure = new AtomicReference<>();
+        try (ExecutorService callers = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (int i = 0; i < requests; i++) {
+                int n = i;
+                callers.submit(() -> {
+                    try {
+                        client.approve("pay_key_" + n, "imt-" + n, 1000);
+                    } catch (RuntimeException e) {
+                        failures.incrementAndGet();
+                        firstFailure.compareAndSet(null, String.valueOf(e.getCause()));
+                    }
+                });
+            }
+        }
+
+        // 공용 풀을 쓰던 수정 전에는 정확히 500에서 멈췄음 (나머지는 풀 대기 줄에서 기다림)
+        Assertions.assertTrue(maxInFlight.get() > 500, "PG에 동시에 도착한 승인 요청 수: " + maxInFlight.get());
+        Assertions.assertEquals(0, failures.get(), firstFailure.get());
     }
 
     private TossPgClient clientRespondingWith(int status, String json) throws IOException {
