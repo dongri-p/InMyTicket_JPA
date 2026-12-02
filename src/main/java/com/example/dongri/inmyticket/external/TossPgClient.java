@@ -85,7 +85,9 @@ public class TossPgClient implements PgClient {
         try {
             post("/v1/payments/confirm",
                     Map.of("paymentKey", paymentKey, "orderId", orderId, "amount", amount),
-                    null, "결제 승인");
+                    // 토스 권장: 응답을 못 받아 다시 보낼 때 처음과 같은 멱등 키를 쓰면 토스가 처음 결과를 돌려줌(15일 유효).
+                    // 지금은 결과 모름이면 다시 보내지 않고 결제 조회로 확정하지만, 같은 결제가 어떤 경로로든 두 번 나가도 승인이 한 번만 처리되게 함
+                    "confirm-" + paymentKey, "결제 승인");
         } catch (BusinessException e) {
             // 연결 단계에서 실패(연결 거부·연결 타임아웃)하면 요청을 한 바이트도 보내지 않았으므로 승인됐을 리 없음.
             // 결과 모름(PROCESSING)으로 두지 않고 청구 없는 실패로 돌려서, 예약을 PENDING으로 되돌리고 바로 다시 결제하게 함

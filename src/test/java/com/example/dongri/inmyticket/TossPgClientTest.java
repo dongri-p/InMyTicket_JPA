@@ -61,6 +61,19 @@ public class TossPgClientTest {
     }
 
     @Test
+    @DisplayName("승인 요청은 결제마다 같은 멱등 키로 보낸다 (응답을 못 받아 다시 보내도 토스가 처음 결과를 돌려줌)")
+    void approve_sendsIdempotencyKeyPerPayment() throws IOException {
+        TossPgClient client = clientRespondingWith(200, "{\"status\":\"DONE\"}");
+
+        client.approve("pay_key_1", "imt-7-abc123", 150000);
+        Assertions.assertEquals("confirm-pay_key_1", requestIdempotencyKey.get());
+
+        requestIdempotencyKey.set(null);
+        client.approve("pay_key_1", "imt-7-abc123", 150000);
+        Assertions.assertEquals("confirm-pay_key_1", requestIdempotencyKey.get());
+    }
+
+    @Test
     @DisplayName("토스가 실패 응답을 주면 토스의 실패 문구를 담아 예외를 던진다")
     void approve_errorResponse_throwsWithTossMessage() throws IOException {
         TossPgClient client = clientRespondingWith(400,
