@@ -49,4 +49,6 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	// 기동 시 KOPIS 공연 동기화·상세 보충(PerformanceDataInitializer)을 테스트에서는 끔 — 외부 호출 없이, 컨텍스트마다 느려지지 않게
+	systemProperty 'kopis.startup-sync', 'false'
 }
