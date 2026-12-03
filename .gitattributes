@@ -1,3 +1,11 @@
-/gradlew text eol=lf
+# 줄바꿈은 저장소에 LF로 통일 (Windows에서 고쳐도 diff가 파일 전체로 보이지 않게)
+* text=auto eol=lf
 *.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 바이너리
 *.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
