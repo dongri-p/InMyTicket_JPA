@@ -1,0 +1,133 @@
+# 배포 중 실패 요청 (2026-12-16, 로컬 docker:27-dind, CPU 1개·메모리 951MB·스왑 1GB 제한)
+# old = 기존 방식, new = 새 백엔드를 먼저 띄움, pin = nginx까지 먼저 돌림(적용), bad2 = 기동 실패하는 버전 배포
+# old1은 직전 실행 때문에 로그인이 안 된 실행이라 빼고 다시 잼(old1b)
+
+== old2
+    fail : 171    1.411811/s
+      { api:browse } : 155    1.279712/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 16     0.132099/s
+    ok : 1254   10.353283/s
+      { api:browse } : 1046   8.635992/s
+      { api:pay } : 104    0.858645/s
+      { api:reserve } : 104    0.858645/s
+    paid : 104    0.858645/s
+      { api:browse } : med=4.47ms p(95)=9.25ms p(99)=76.64ms max=1.03s
+      { api:pay } : med=1.51s  p(95)=1.52s  p(99)=1.6s    max=1.62s
+
+== old3
+    fail : 168    1.387527/s
+      { api:browse } : 152    1.255381/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 16     0.132145/s
+    ok : 1257   10.381672/s
+      { api:browse } : 1049   8.663782/s
+      { api:pay } : 104    0.858945/s
+      { api:reserve } : 104    0.858945/s
+    paid : 104    0.858945/s
+      { api:browse } : med=4.46ms p(95)=12.83ms p(99)=62.82ms max=1.03s
+      { api:pay } : med=1.52s  p(95)=1.52s   p(99)=1.6s    max=1.62s
+
+== old1b
+    fail : 174    1.425712/s
+      { api:browse } : 158    1.294612/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 16     0.1311/s
+    ok : 1253   10.266762/s
+      { api:browse } : 1043   8.546075/s
+      { api:pay } : 105    0.860343/s
+      { api:reserve } : 105    0.860343/s
+    paid : 105    0.860343/s
+      { api:browse } : med=4.34ms p(95)=9.27ms p(99)=486.24ms max=38.61s
+      { api:pay } : med=1.52s  p(95)=1.52s  p(99)=1.56s    max=1.61s 
+
+== new1
+    fail : 0      0/s
+      { api:browse } : 0      0/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1443   11.817317/s
+      { api:browse } : 1201   9.83548/s
+      { api:pay } : 121    0.990918/s
+      { api:reserve } : 121    0.990918/s
+    paid : 121    0.990918/s
+      { api:browse } : med=5.25ms p(95)=29.55ms p(99)=32.6ms max=38.66s
+      { api:pay } : med=1.51s  p(95)=1.55s   p(99)=1.6s   max=1.62s 
+
+== new2
+    fail : 3      0.02457/s
+      { api:browse } : 3      0.02457/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1440   11.793375/s
+      { api:browse } : 1198   9.811433/s
+      { api:pay } : 121    0.990971/s
+      { api:reserve } : 121    0.990971/s
+    paid : 121    0.990971/s
+      { api:browse } : med=5.2ms  p(95)=21.68ms p(99)=27.97ms max=59.99s
+      { api:pay } : med=1.52s  p(95)=1.59s   p(99)=1.6s    max=1.93s 
+
+== new3
+    fail : 2      0.016377/s
+      { api:browse } : 2      0.016377/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1441   11.799942/s
+      { api:browse } : 1199   9.818272/s
+      { api:pay } : 121    0.990835/s
+      { api:reserve } : 121    0.990835/s
+    paid : 121    0.990835/s
+      { api:browse } : med=4.92ms p(95)=66.79ms p(99)=70.26ms max=59.99s
+      { api:pay } : med=1.52s  p(95)=1.56s   p(99)=1.61s   max=2.33s 
+
+== pin1
+    fail : 0      0/s
+      { api:browse } : 0      0/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1443   11.823085/s
+      { api:browse } : 1201   9.840281/s
+      { api:pay } : 121    0.991402/s
+      { api:reserve } : 121    0.991402/s
+    paid : 121    0.991402/s
+      { api:browse } : med=4.89ms p(95)=9.51ms p(99)=14.43ms max=92.71ms
+      { api:pay } : med=1.52s  p(95)=1.59s  p(99)=1.6s    max=1.61s  
+
+== pin2
+    fail : 0      0/s
+      { api:browse } : 0      0/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1443   11.821181/s
+      { api:browse } : 1201   9.838696/s
+      { api:pay } : 121    0.991243/s
+      { api:reserve } : 121    0.991243/s
+    paid : 121    0.991243/s
+      { api:browse } : med=5.27ms p(95)=36.3ms p(99)=39.19ms max=442.89ms
+      { api:pay } : med=1.52s  p(95)=1.59s  p(99)=1.61s   max=1.88s   
+
+== pin3
+    fail : 0      0/s
+      { api:browse } : 0      0/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1442   11.799655/s
+      { api:browse } : 1200   9.819408/s
+      { api:pay } : 121    0.990124/s
+      { api:reserve } : 121    0.990124/s
+    paid : 121    0.990124/s
+      { api:browse } : med=4.91ms p(95)=14.6ms p(99)=17.84ms max=513.22ms
+      { api:pay } : med=1.51s  p(95)=1.52s  p(99)=1.6s    max=1.61s   
+
+== bad2
+    fail : 0      0/s
+      { api:browse } : 0      0/s
+      { api:pay } : 0      0/s
+      { api:reserve } : 0      0/s
+    ok : 1443   11.822362/s
+      { api:browse } : 1201   9.839679/s
+      { api:pay } : 121    0.991341/s
+      { api:reserve } : 121    0.991341/s
+    paid : 121    0.991341/s
+      { api:browse } : med=3.98ms p(95)=54.78ms p(99)=56.27ms max=59.74ms
+      { api:pay } : med=1.51s  p(95)=1.58s   p(99)=1.59s   max=1.6s   

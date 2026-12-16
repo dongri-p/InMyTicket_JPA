@@ -3,7 +3,7 @@ name: Backend CI
 on:
   push:
     branches: [main]
-    # 문서·측정 결과만 바뀐 push는 테스트·배포를 돌리지 않음 (배포 중 백엔드가 뜨는 20초 동안 502가 나므로)
+    # 문서·측정 결과만 바뀐 push는 테스트·배포를 돌리지 않음 (문서만 고쳤는데 백엔드를 다시 띄울 이유가 없으므로)
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -106,6 +106,10 @@ jobs:
     needs: image
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    # 배포 두 개가 겹치면 서로의 컨테이너를 내릴 수 있어 한 번에 하나만 실행
+    concurrency:
+      group: deploy-backend
+      cancel-in-progress: false
     steps:
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1
@@ -119,6 +123,7 @@ jobs:
             cd ~/InMyTicket/InMyTicket_deploy
             git pull --ff-only
             sudo docker compose pull backend
-            sudo docker compose up -d --no-deps redis backend
-            sudo docker compose exec -T frontend nginx -s reload
+            sudo docker compose up -d --no-deps redis
+            # 새 백엔드가 준비된 것을 확인한 뒤 기존 백엔드를 내림 (실패하면 기존 백엔드 유지)
+            sudo sh deploy-backend.sh
             sudo docker image prune -f
