@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 import java.time.LocalDateTime;
@@ -73,7 +74,7 @@ public class StuckPaymentRecoveryTest {
     private void leaveStuck() {
         reservationService.beginPaymentProcessing(member.getId(), reservationId, price(), paymentKey, PgProvider.DEMO);
         Reservation stuck = reservationRepository.findById(reservationId).orElseThrow();
-        stuck.setProcessingStartedAt(LocalDateTime.now().minusMinutes(10));
+        ReflectionTestUtils.setField(stuck, "processingStartedAt", LocalDateTime.now().minusMinutes(10));
         reservationRepository.save(stuck);
     }
 

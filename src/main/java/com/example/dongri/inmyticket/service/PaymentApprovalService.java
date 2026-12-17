@@ -50,7 +50,7 @@ public class PaymentApprovalService {
         paymentRepository.save(payment);
 
         // 5. 예약의 상태도 결제 완료로 변경
-        reservation.setStatus(ReservationStatus.CONFIRMED);
+        reservation.confirm();
 
         return payment.getId();
     }

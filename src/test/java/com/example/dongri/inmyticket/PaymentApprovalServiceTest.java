@@ -24,6 +24,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -52,11 +53,7 @@ public class PaymentApprovalServiceTest {
         // given
         Member member = TestFixtures.createAndSaveMember(memberRepository, "payTestUser");
 
-        Reservation reservation = new Reservation();
-        reservation.setMember(member);
-        reservation.setStatus(ReservationStatus.PENDING);
-        reservation.setTotalPrice(150000);
-        reservation.setReservedAt(LocalDateTime.now());
+        Reservation reservation = Reservation.createReservation(member, List.of());
         reservationRepository.save(reservation);
 
         long paymentCountBefore = paymentRepository.count();

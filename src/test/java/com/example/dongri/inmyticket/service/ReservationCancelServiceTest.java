@@ -138,7 +138,7 @@ public class ReservationCancelServiceTest {
         Seat seat = TestFixtures.createAndSaveAvailableSeat(scheduleRepository);
         Long reservationId = reservationService.reserve(owner.getId(), seat.getId());
         Reservation expired = reservationRepository.findById(reservationId).orElseThrow();
-        expired.setStatus(ReservationStatus.CANCELLED);
+        expired.cancel();
         reservationRepository.save(expired);
 
         // when

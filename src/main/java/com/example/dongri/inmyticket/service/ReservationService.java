@@ -174,10 +174,7 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.SHOW_ALREADY_STARTED, "공연이 이미 시작되어 결제를 진행할 수 없습니다.");
         }
 
-        reservation.setStatus(ReservationStatus.PROCESSING);
-        reservation.setProcessingStartedAt(LocalDateTime.now());
-        reservation.setProcessingPaymentKey(paymentKey);
-        reservation.setProcessingPgProvider(pgProvider);
+        reservation.startPayment(paymentKey, pgProvider);
     }
 
     // PG 통신 실패 시 PROCESSING으로 전환했던 예약을 PENDING으로 되돌려 재시도/자동만료가 가능하게 한다.
@@ -185,7 +182,7 @@ public class ReservationService {
     public void revertProcessingToPending(Long reservationId) {
         reservationRepository.findByIdWithLock(reservationId)
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.PROCESSING)
-                .ifPresent(this::revertToPending);
+                .ifPresent(Reservation::revertPayment);
     }
 
     // PG 통신 도중 서버가 죽거나 응답을 못 받으면 예약이 PROCESSING에 남음 - 취소(PROCESSING 거부)도 자동만료(PENDING만 대상)도 닿지 않음.
@@ -206,17 +203,10 @@ public class ReservationService {
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.PROCESSING
                         && reservation.getProcessingStartedAt().isBefore(cutoff))
                 .map(reservation -> {
-                    revertToPending(reservation);
+                    reservation.revertPayment();
                     return true;
                 })
                 .orElse(false);
-    }
-
-    private void revertToPending(Reservation reservation) {
-        reservation.setStatus(ReservationStatus.PENDING);
-        reservation.setProcessingStartedAt(null);
-        reservation.setProcessingPaymentKey(null);
-        reservation.setProcessingPgProvider(null);
     }
 
     // 환불이 필요한 예약인지 확인하고, 필요하면 얼마를 돌려줄지 계산 (결제가 완료된 예약이면 취소 전 PG 환불 통신이 필요함)
@@ -347,8 +337,7 @@ public class ReservationService {
             payment.cancel(refundedQuote != null ? refundedQuote : quoteRefund(reservation, payment, LocalDateTime.now()));
         }
 
-        reservation.setStatus(ReservationStatus.CANCELLED);
-        reservation.clearCancelling();
+        reservation.cancel();
     }
 
     // 결제 없이 일정 시간 이상 방치된 PENDING 예약들을 찾아 좌석을 회수 (스케줄러 전용, 소유자 검증/공연 시작 제한 없음)
@@ -405,7 +394,7 @@ public class ReservationService {
 
         releaseSeats(seats);
         for (Reservation reservation : pending) {
-            reservation.setStatus(ReservationStatus.CANCELLED);
+            reservation.cancel();
         }
         return pending.size();
     }

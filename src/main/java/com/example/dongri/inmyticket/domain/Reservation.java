@@ -20,11 +20,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 
+import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
+import lombok.NoArgsConstructor;
 
+// 상태는 아래 메서드로만 바뀜 (setter 없음): PENDING -> PROCESSING -> CONFIRMED -> CANCELLING -> CANCELLED
 @Entity
-@Getter @Setter
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Reservation {
     
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -69,9 +72,9 @@ public class Reservation {
     // 좌석 하나라도 이미 예약됐으면 seat.reserve()에서 예외 -> 호출 트랜잭션 전체 롤백 (일부 좌석만 예약되지 않음)
     public static Reservation createReservation(Member member, List<Seat> seats) {
         Reservation reservation = new Reservation();
-        reservation.setMember(member);
-        reservation.setStatus(ReservationStatus.PENDING);
-        reservation.setReservedAt(LocalDateTime.now());
+        reservation.member = member;
+        reservation.status = ReservationStatus.PENDING;
+        reservation.reservedAt = LocalDateTime.now();
 
         int totalPrice = 0;
         for (Seat seat : seats) {
@@ -83,16 +86,51 @@ public class Reservation {
             ticket.setSeat(seat);
             reservation.getTickets().add(ticket);
         }
-        reservation.setTotalPrice(totalPrice);
+        reservation.totalPrice = totalPrice;
 
         return reservation;
     }
 
+    // PG에 승인을 요청하기 직전 상태로 전환. 요청 전에 결제 키를 남겨야 서버가 죽어도 승인 여부를 물을 수 있음
+    public void startPayment(String paymentKey, PgProvider pgProvider) {
+        requireStatus(ReservationStatus.PENDING);
+        status = ReservationStatus.PROCESSING;
+        processingStartedAt = LocalDateTime.now();
+        processingPaymentKey = paymentKey;
+        processingPgProvider = pgProvider;
+    }
+
+    // 승인된 돈이 없다고 확인돼 다시 결제하거나 자동 만료될 수 있게 되돌림
+    public void revertPayment() {
+        requireStatus(ReservationStatus.PROCESSING);
+        status = ReservationStatus.PENDING;
+        processingStartedAt = null;
+        processingPaymentKey = null;
+        processingPgProvider = null;
+    }
+
+    public void confirm() {
+        requireStatus(ReservationStatus.PENDING, ReservationStatus.PROCESSING);
+        status = ReservationStatus.CONFIRMED;
+    }
+
+    // 승인 요청 중(PROCESSING)에는 취소할 수 없음 - 돈이 나갔는데 예약이 없는 상태가 됨
+    public void cancel() {
+        requireStatus(ReservationStatus.PENDING, ReservationStatus.CONFIRMED, ReservationStatus.CANCELLING);
+        status = ReservationStatus.CANCELLED;
+        clearCancelling();
+    }
+
+    // 서비스가 먼저 확인해 알맞은 에러 코드로 거절하므로, 여기 걸리면 확인을 빠뜨린 코드 오류
+    private void requireStatus(ReservationStatus... allowed) {
+        if (!List.of(allowed).contains(status)) {
+            throw new IllegalStateException("예약(id=" + id + ")은 " + status + " 상태라 바꿀 수 없습니다. 가능한 상태=" + List.of(allowed));
+        }
+    }
+
     // PG에 환불을 요청하기 직전 상태로 전환 (결제 완료된 예약만)
     public void startCancelling(int refundAmount) {
-        if (status != ReservationStatus.CONFIRMED) {
-            throw new BusinessException(ErrorCode.PAYMENT_STATE_CHANGED);
-        }
+        requireStatus(ReservationStatus.CONFIRMED);
         status = ReservationStatus.CANCELLING;
         cancellingStartedAt = LocalDateTime.now();
         cancellingRefundAmount = refundAmount;
@@ -100,11 +138,12 @@ public class Reservation {
 
     // PG가 환불을 거절해 돈이 나가지 않았으므로 결제 완료 상태로 되돌림
     public void revertCancelling() {
+        requireStatus(ReservationStatus.CANCELLING);
         status = ReservationStatus.CONFIRMED;
         clearCancelling();
     }
 
-    public void clearCancelling() {
+    private void clearCancelling() {
         cancellingStartedAt = null;
         cancellingRefundAmount = null;
     }

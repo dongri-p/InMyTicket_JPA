@@ -17,6 +17,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -43,7 +44,7 @@ public class ProcessingStuckAfterCrashRecoveryTest {
         reservationService.beginPaymentProcessing(member.getId(), reservationId, reservationRepository.findById(reservationId).orElseThrow().getTotalPrice(), "test-key", PgProvider.DEMO);
 
         Reservation stuck = reservationRepository.findById(reservationId).orElseThrow();
-        stuck.setProcessingStartedAt(LocalDateTime.now().minusMinutes(10));
+        ReflectionTestUtils.setField(stuck, "processingStartedAt", LocalDateTime.now().minusMinutes(10));
         reservationRepository.save(stuck);
 
         // when

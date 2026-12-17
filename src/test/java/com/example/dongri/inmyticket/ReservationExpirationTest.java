@@ -20,6 +20,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -58,7 +59,7 @@ public class ReservationExpirationTest {
         Long reservationId = reservationService.reserve(member.getId(), seat.getId());
 
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
 
         // when
@@ -98,7 +99,7 @@ public class ReservationExpirationTest {
         reservationService.beginPaymentProcessing(member.getId(), reservationId, reservationRepository.findById(reservationId).orElseThrow().getTotalPrice(), "test-key", PgProvider.DEMO);
 
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
 
         // when
@@ -126,7 +127,7 @@ public class ReservationExpirationTest {
         paymentApprovalService.approve(member.getId(), reservationId, "test-payment-key-" + UUID.randomUUID(), PgProvider.DEMO);
 
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
 
         // when
@@ -146,7 +147,7 @@ public class ReservationExpirationTest {
         Seat seat = createSeat();
         Long reservationId = reservationService.reserve(member.getId(), seat.getId());
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
 
         TransactionTemplate schedulerTx = new TransactionTemplate(transactionManager);
@@ -181,7 +182,7 @@ public class ReservationExpirationTest {
         Long reservationId = reservationService.reserve(member.getId(), seat.getId());
         reservationService.beginPaymentProcessing(member.getId(), reservationId, reservationRepository.findById(reservationId).orElseThrow().getTotalPrice(), "test-key", PgProvider.DEMO);
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setProcessingStartedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "processingStartedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
 
         TransactionTemplate schedulerTx = new TransactionTemplate(transactionManager);
