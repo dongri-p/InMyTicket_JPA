@@ -24,6 +24,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.IntStream;
 
 @SpringBootTest
 public class ReservationServiceTest {
@@ -37,7 +38,10 @@ public class ReservationServiceTest {
     @DisplayName("동시에 100명이 딱 하나 남은 좌석을 예매하려고 광클해도, 정확히 1명만 성공해야 한다.")
     public void 동시에_100명_티켓팅_테스트() throws InterruptedException {
         // given
-        Member member = TestFixtures.createAndSaveMember(memberRepository, "ticketingUser");
+        // 같은 회원의 요청은 회원 락에서 한 줄로 서므로, 좌석 락 경쟁을 보려면 서로 다른 회원이어야 함
+        List<Member> members = IntStream.range(0, 100)
+                .mapToObj(i -> TestFixtures.createAndSaveMember(memberRepository, "ticketingUser"))
+                .toList();
 
         // 이 테스트는 순수 좌석 락 경쟁만 검증하므로, 회차(Schedule)에 속하지 않은 좌석을 그대로 둠
         Seat seat = new Seat();
@@ -46,7 +50,7 @@ public class ReservationServiceTest {
 
         long reservationCountBefore = reservationRepository.count();
 
-        int threadCount = 100;
+        int threadCount = members.size();
         ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
         CountDownLatch start = new CountDownLatch(1);
         CountDownLatch latch = new CountDownLatch(threadCount);
@@ -55,7 +59,7 @@ public class ReservationServiceTest {
         Queue<Exception> failures = new ConcurrentLinkedQueue<>();
 
         // when
-        for (int i = 0; i < threadCount; i++) {
+        for (Member member : members) {
             executorService.submit(() -> {
                 try {
                     start.await();

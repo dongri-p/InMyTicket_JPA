@@ -36,6 +36,7 @@ public enum ErrorCode {
     SEAT_NOT_FOUND(400, "존재하지 않는 좌석이 포함되어 있습니다."),
     MIXED_SCHEDULE_SEATS(400, "같은 회차의 좌석만 함께 예매할 수 있습니다."),
     SEAT_ALREADY_RESERVED(409, "이미 예매 완료된 좌석입니다."),
+    SEAT_LIMIT_EXCEEDED(409, "한 회차에 예매할 수 있는 좌석 수를 넘었습니다."),
     SEAT_NOT_RESERVED(409, "예매되지 않은 좌석은 취소할 수 없습니다."),
     SHOW_ALREADY_STARTED(409, "공연이 이미 시작되었습니다."),
     BOOKING_NOT_OPEN(409, "아직 예매 오픈 전입니다."),

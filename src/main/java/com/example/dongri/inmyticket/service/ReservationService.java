@@ -53,6 +53,9 @@ public class ReservationService {
     @Value("${reservation.expire-chunk-size:500}")
     private int expireChunkSize;
 
+    // 한 회원이 한 회차에서 잡을 수 있는 좌석 수 (요청 한 번의 제한 CreateReservationRequest와 같은 값)
+    private static final int MAX_SEATS_PER_SCHEDULE = 4;
+
     // 예매 오픈 전 안내 문구의 시각 형식 (예: 10월 30일 20:00)
     private static final DateTimeFormatter OPEN_AT_FORMAT = DateTimeFormatter.ofPattern("M월 d일 HH:mm");
 
@@ -70,9 +73,15 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.DUPLICATE_SEAT_SELECTION);
         }
 
-        // 0. 회차 단위 관문을 락을 잡기 전에 확인 (여러 회차가 섞였으면 아래에서 MIXED_SCHEDULE_SEATS로 거절)
+        // 같은 회원의 요청끼리만 줄을 세움 - 아래에서 세는 좌석 수가 동시에 보낸 다른 요청까지 반영되게 함.
+        // MySQL은 트랜잭션의 첫 일반 조회 시점으로 데이터를 고정하므로(REPEATABLE READ), 다른 조회보다 먼저 잡아야 앞 요청의 예매가 보임
+        Member member = memberRepository.findByIdWithLock(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
+
+        // 0. 회차 단위 관문을 좌석 락을 잡기 전에 확인 (여러 회차가 섞였으면 아래에서 MIXED_SCHEDULE_SEATS로 거절)
         //    - 예매 오픈 전이면 거절
         //    - 오픈 직후 대기열 운영 중이면, 대기열에서 입장한 회원만 통과
+        //    - 요청을 나눠 보내 결제 없이 좌석을 쓸어 담지 못하게, 이미 잡은 좌석까지 더해 4석까지만
         List<Schedule> schedules = seatRepository.findSchedulesOfSeats(seatIds);
         if (schedules.size() == 1) {
             Schedule target = schedules.get(0);
@@ -82,6 +91,11 @@ public class ReservationService {
                         "예매는 " + target.getBookingOpenAt().format(OPEN_AT_FORMAT) + "에 열립니다.");
             }
             bookingQueueService.assertAdmitted(target, memberId, now);
+            long heldSeats = reservationRepository.countActiveSeats(memberId, target.getId());
+            if (heldSeats + seatIds.size() > MAX_SEATS_PER_SCHEDULE) {
+                throw new BusinessException(ErrorCode.SEAT_LIMIT_EXCEEDED,
+                        "한 회차에 최대 " + MAX_SEATS_PER_SCHEDULE + "석까지 예매할 수 있습니다. (이미 예매한 좌석 " + heldSeats + "석)");
+            }
         }
 
         // 0-1. 이미 팔린 좌석이 섞여 있으면 락을 기다리지 않고 바로 거절.
@@ -91,11 +105,7 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.SEAT_ALREADY_RESERVED);
         }
 
-        // 1. 엔티티 조회 (회원은 일반 조회, 좌석은 비관적 락 조회)
-        Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
-
-        // 좌석들을 id 오름차순으로 한 번에 잠금 - 겹치는 좌석을 동시에 고른 두 요청도 같은 순서로 락을 잡아 데드락 없음
+        // 1. 좌석들을 id 오름차순으로 한 번에 잠금 - 겹치는 좌석을 동시에 고른 두 요청도 같은 순서로 락을 잡아 데드락 없음
         List<Seat> seats = seatRepository.findByIdInWithLock(seatIds);
         if (seats.size() != seatIds.size()) {
             throw new BusinessException(ErrorCode.SEAT_NOT_FOUND);

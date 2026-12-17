@@ -34,6 +34,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query("select t.seat.id from Ticket t where t.reservation.id in :reservationIds")
     List<Long> findSeatIdsByReservationIds(@Param("reservationIds") List<Long> reservationIds);
 
+    // 이 회원이 이 회차에서 잡고 있는 좌석 수 (취소된 예약 제외)
+    @Query("select count(t) from Ticket t where t.reservation.member.id = :memberId and t.seat.schedule.id = :scheduleId " +
+           "and t.reservation.status <> com.example.dongri.inmyticket.domain.ReservationStatus.CANCELLED")
+    long countActiveSeats(@Param("memberId") Long memberId, @Param("scheduleId") Long scheduleId);
+
     // 결제 없이 일정 시간 이상 방치된 PENDING 예약 id 조회 (자동 해제 스케줄러용)
     // 엔티티가 아닌 id만 조회하는 이유: 후보를 엔티티로 읽으면 영속성 컨텍스트에 캐시되고, 이후 findByIdInWithLock이
     // DB에서 최신 행을 읽어와도 이미 관리 중인 엔티티를 덮어쓰지 않음 -> 그 사이 결제가 확정돼도 PENDING으로 보여
