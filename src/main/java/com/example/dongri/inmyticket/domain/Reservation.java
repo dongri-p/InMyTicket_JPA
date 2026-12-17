@@ -53,6 +53,12 @@ public class Reservation {
     @Column(length = 20)
     private PgProvider processingPgProvider;
 
+    // 환불 요청을 시작한 시각과 그때 정한 환불 금액. PG에 보내기 전에 저장해야 응답을 못 받거나 서버가 죽어도 이어서 처리할 수 있고,
+    // 나중에 다시 처리해도 수수료를 새로 계산하지 않아 PG의 실제 환불액과 같음
+    private LocalDateTime cancellingStartedAt;
+
+    private Integer cancellingRefundAmount;
+
     @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL)
     private List<Ticket> tickets = new ArrayList<>();
 
@@ -80,6 +86,27 @@ public class Reservation {
         reservation.setTotalPrice(totalPrice);
 
         return reservation;
+    }
+
+    // PG에 환불을 요청하기 직전 상태로 전환 (결제 완료된 예약만)
+    public void startCancelling(int refundAmount) {
+        if (status != ReservationStatus.CONFIRMED) {
+            throw new BusinessException(ErrorCode.PAYMENT_STATE_CHANGED);
+        }
+        status = ReservationStatus.CANCELLING;
+        cancellingStartedAt = LocalDateTime.now();
+        cancellingRefundAmount = refundAmount;
+    }
+
+    // PG가 환불을 거절해 돈이 나가지 않았으므로 결제 완료 상태로 되돌림
+    public void revertCancelling() {
+        status = ReservationStatus.CONFIRMED;
+        clearCancelling();
+    }
+
+    public void clearCancelling() {
+        cancellingStartedAt = null;
+        cancellingRefundAmount = null;
     }
 
     // 본인 예약이 아니면 접근 거부 (취소/결제 승인에서 공통으로 사용)
