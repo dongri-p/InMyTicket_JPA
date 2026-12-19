@@ -1,5 +1,7 @@
 package com.example.dongri.inmyticket.external;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Component;
 
 import com.example.dongri.inmyticket.domain.BusinessException;
@@ -36,6 +38,12 @@ public class DemoPgClient implements PgClient {
     @Override
     public boolean isApproved(String paymentKey) {
         return false;
+    }
+
+    // 데모 환불도 조회할 거래가 없음. 환불되지 않은 것으로 답하면 복구가 환불을 다시 요청해 마무리함 (실제 돈이 없어 두 번 해도 같음)
+    @Override
+    public Optional<Integer> findRefundedAmount(String paymentKey) {
+        return Optional.empty();
     }
 
     private void simulateNetworkCall(String successLogMessage, String failureMessage) {

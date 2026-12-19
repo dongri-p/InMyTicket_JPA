@@ -53,6 +53,9 @@ public class ReservationService {
     @Value("${reservation.expire-chunk-size:500}")
     private int expireChunkSize;
 
+    // 한 회원이 한 회차에서 잡을 수 있는 좌석 수 (요청 한 번의 제한 CreateReservationRequest와 같은 값)
+    private static final int MAX_SEATS_PER_SCHEDULE = 4;
+
     // 예매 오픈 전 안내 문구의 시각 형식 (예: 10월 30일 20:00)
     private static final DateTimeFormatter OPEN_AT_FORMAT = DateTimeFormatter.ofPattern("M월 d일 HH:mm");
 
@@ -70,9 +73,15 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.DUPLICATE_SEAT_SELECTION);
         }
 
-        // 0. 회차 단위 관문을 락을 잡기 전에 확인 (여러 회차가 섞였으면 아래에서 MIXED_SCHEDULE_SEATS로 거절)
+        // 같은 회원의 요청끼리만 줄을 세움 - 아래에서 세는 좌석 수가 동시에 보낸 다른 요청까지 반영되게 함.
+        // MySQL은 트랜잭션의 첫 일반 조회 시점으로 데이터를 고정하므로(REPEATABLE READ), 다른 조회보다 먼저 잡아야 앞 요청의 예매가 보임
+        Member member = memberRepository.findByIdWithLock(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
+
+        // 0. 회차 단위 관문을 좌석 락을 잡기 전에 확인 (여러 회차가 섞였으면 아래에서 MIXED_SCHEDULE_SEATS로 거절)
         //    - 예매 오픈 전이면 거절
         //    - 오픈 직후 대기열 운영 중이면, 대기열에서 입장한 회원만 통과
+        //    - 요청을 나눠 보내 결제 없이 좌석을 쓸어 담지 못하게, 이미 잡은 좌석까지 더해 4석까지만
         List<Schedule> schedules = seatRepository.findSchedulesOfSeats(seatIds);
         if (schedules.size() == 1) {
             Schedule target = schedules.get(0);
@@ -82,6 +91,11 @@ public class ReservationService {
                         "예매는 " + target.getBookingOpenAt().format(OPEN_AT_FORMAT) + "에 열립니다.");
             }
             bookingQueueService.assertAdmitted(target, memberId, now);
+            long heldSeats = reservationRepository.countActiveSeats(memberId, target.getId());
+            if (heldSeats + seatIds.size() > MAX_SEATS_PER_SCHEDULE) {
+                throw new BusinessException(ErrorCode.SEAT_LIMIT_EXCEEDED,
+                        "한 회차에 최대 " + MAX_SEATS_PER_SCHEDULE + "석까지 예매할 수 있습니다. (이미 예매한 좌석 " + heldSeats + "석)");
+            }
         }
 
         // 0-1. 이미 팔린 좌석이 섞여 있으면 락을 기다리지 않고 바로 거절.
@@ -91,11 +105,7 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.SEAT_ALREADY_RESERVED);
         }
 
-        // 1. 엔티티 조회 (회원은 일반 조회, 좌석은 비관적 락 조회)
-        Member member = memberRepository.findById(memberId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
-
-        // 좌석들을 id 오름차순으로 한 번에 잠금 - 겹치는 좌석을 동시에 고른 두 요청도 같은 순서로 락을 잡아 데드락 없음
+        // 1. 좌석들을 id 오름차순으로 한 번에 잠금 - 겹치는 좌석을 동시에 고른 두 요청도 같은 순서로 락을 잡아 데드락 없음
         List<Seat> seats = seatRepository.findByIdInWithLock(seatIds);
         if (seats.size() != seatIds.size()) {
             throw new BusinessException(ErrorCode.SEAT_NOT_FOUND);
@@ -174,10 +184,7 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.SHOW_ALREADY_STARTED, "공연이 이미 시작되어 결제를 진행할 수 없습니다.");
         }
 
-        reservation.setStatus(ReservationStatus.PROCESSING);
-        reservation.setProcessingStartedAt(LocalDateTime.now());
-        reservation.setProcessingPaymentKey(paymentKey);
-        reservation.setProcessingPgProvider(pgProvider);
+        reservation.startPayment(paymentKey, pgProvider);
     }
 
     // PG 통신 실패 시 PROCESSING으로 전환했던 예약을 PENDING으로 되돌려 재시도/자동만료가 가능하게 한다.
@@ -185,7 +192,7 @@ public class ReservationService {
     public void revertProcessingToPending(Long reservationId) {
         reservationRepository.findByIdWithLock(reservationId)
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.PROCESSING)
-                .ifPresent(this::revertToPending);
+                .ifPresent(Reservation::revertPayment);
     }
 
     // PG 통신 도중 서버가 죽거나 응답을 못 받으면 예약이 PROCESSING에 남음 - 취소(PROCESSING 거부)도 자동만료(PENDING만 대상)도 닿지 않음.
@@ -206,52 +213,71 @@ public class ReservationService {
                 .filter(reservation -> reservation.getStatus() == ReservationStatus.PROCESSING
                         && reservation.getProcessingStartedAt().isBefore(cutoff))
                 .map(reservation -> {
-                    revertToPending(reservation);
+                    reservation.revertPayment();
                     return true;
                 })
                 .orElse(false);
-    }
-
-    private void revertToPending(Reservation reservation) {
-        reservation.setStatus(ReservationStatus.PENDING);
-        reservation.setProcessingStartedAt(null);
-        reservation.setProcessingPaymentKey(null);
-        reservation.setProcessingPgProvider(null);
     }
 
     // 환불이 필요한 예약인지 확인하고, 필요하면 얼마를 돌려줄지 계산 (결제가 완료된 예약이면 취소 전 PG 환불 통신이 필요함)
     // 외부 PG 통신을 트리거하기 전에 반드시 소유자 검증부터 해서, 타인의 reservationId로 남의 결제 환불을 유발하지 못하게 함.
     // 공연 시작 이후 취소나 이미 취소된 예약은 어차피 performCancel()에서 거부되므로, 되돌릴 수 없는 PG 환불 통신을
     // 먼저 내보내지 않도록 여기서도 미리 막는다(환불은 나갔는데 취소는 거부되는 상황 방지).
-    // 환불할 결제가 있으면 환불 계획(paymentKey·결제한 PG·수수료 뺀 금액)을, 없으면 빈 값을 반환
+    // 환불할 결제가 있으면 환불 계획(paymentKey·결제한 PG·수수료 뺀 금액)을, 없으면 빈 값을 반환.
+    // 돌려줄 돈이 있으면 PG에 보내기 전에 CANCELLING과 환불 금액을 저장함 - 응답이 끊기거나 서버가 죽어도 기록이 남아 recoverStuckRefunds가 이어서 처리
+    @Transactional
     public Optional<RefundPlan> prepareRefund(Long memberId, Long reservationId) {
-        Reservation reservation = findCancellable(memberId, reservationId);
+        Reservation reservation = reservationRepository.findByIdWithLock(reservationId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESERVATION_NOT_FOUND));
+        assertCancellable(reservation, memberId);
         Payment payment = reservation.getPayment();
         if (payment == null) {
             return Optional.empty();
         }
-        return Optional.of(new RefundPlan(payment.getPaymentKey(), payment.getPgProvider(),
-                quoteRefund(reservation, payment, LocalDateTime.now())));
+        RefundQuote quote = quoteRefund(reservation, payment, LocalDateTime.now());
+        if (quote.refundAmount() > 0) {
+            reservation.startCancelling(quote.refundAmount());
+        }
+        return Optional.of(new RefundPlan(payment.getPaymentKey(), payment.getPgProvider(), quote));
+    }
+
+    // PG가 환불을 거절했을 때(돈이 나가지 않음) 결제 완료 상태로 되돌려 다시 취소할 수 있게 함
+    @Transactional
+    public void revertCancellingToConfirmed(Long reservationId) {
+        reservationRepository.findByIdWithLock(reservationId)
+                .filter(reservation -> reservation.getStatus() == ReservationStatus.CANCELLING)
+                .ifPresent(Reservation::revertCancelling);
+    }
+
+    // 환불 요청 후 cutoff가 지나도록 CANCELLING인 예약. PaymentService가 PG에 물어보고 결론을 냄 (스케줄러 전용)
+    public List<StuckRefund> findStuckRefunds(LocalDateTime cutoff) {
+        return reservationRepository.findStuckCancelling(cutoff).stream()
+                .map(reservation -> new StuckRefund(reservation.getId(), reservation.getMember().getId(),
+                        reservation.getPayment().getPaymentKey(), reservation.getPayment().getPgProvider(),
+                        reservation.getPayment().getAmount(), reservation.getCancellingRefundAmount()))
+                .toList();
     }
 
     // 지금 취소하면 얼마를 돌려받는지 미리 보기 (취소 확인 화면용). 실제 취소와 같은 계산
     public RefundQuote quoteCancel(Long memberId, Long reservationId) {
-        Reservation reservation = findCancellable(memberId, reservationId);
+        Reservation reservation = reservationRepository.findById(reservationId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.RESERVATION_NOT_FOUND));
+        assertCancellable(reservation, memberId);
         Payment payment = reservation.getPayment();
         return payment == null ? RefundQuote.nothingPaid() : quoteRefund(reservation, payment, LocalDateTime.now());
     }
 
-    private Reservation findCancellable(Long memberId, Long reservationId) {
-        Reservation reservation = reservationRepository.findById(reservationId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.RESERVATION_NOT_FOUND));
+    private void assertCancellable(Reservation reservation, Long memberId) {
         reservation.assertOwner(memberId);
+        if (reservation.getStatus() == ReservationStatus.CANCELLING) {
+            throw new BusinessException(ErrorCode.CANCEL_ALREADY_PROCESSING);
+        }
         if (reservation.getStatus() == ReservationStatus.CANCELLED) {
             throw new BusinessException(ErrorCode.RESERVATION_ALREADY_CANCELLED);
         }
         if (reservation.isShowStarted()) {
             throw new BusinessException(ErrorCode.SHOW_ALREADY_STARTED, "공연이 이미 시작되어 예약을 취소할 수 없습니다.");
         }
-        return reservation;
     }
 
     private RefundQuote quoteRefund(Reservation reservation, Payment payment, LocalDateTime now) {
@@ -295,14 +321,20 @@ public class ReservationService {
             throw new BusinessException(ErrorCode.PAYMENT_IN_PROGRESS);
         }
 
+        boolean refunding = reservation.getStatus() == ReservationStatus.CANCELLING;
+        if (refunding && !refundHandled) {
+            throw new BusinessException(ErrorCode.CANCEL_ALREADY_PROCESSING);
+        }
+
         Payment payment = reservation.getPayment();
         if (payment != null && !refundHandled) {
             throw new BusinessException(ErrorCode.PAYMENT_STATE_CHANGED);
         }
 
         // 공연 시작 이후에는 취소 불가 (findPaymentToRefund()에서도 조기 검사하지만, 그 사이 시간이
-        // 흘러 공연이 막 시작됐을 수 있으므로 락을 잡은 시점에 다시 확인)
-        if (reservation.isShowStarted()) {
+        // 흘러 공연이 막 시작됐을 수 있으므로 락을 잡은 시점에 다시 확인).
+        // 환불을 요청한 뒤(CANCELLING)라면 이미 돈이 나갔으므로, 그사이 공연이 시작됐어도 취소를 끝까지 반영함
+        if (!refunding && reservation.isShowStarted()) {
             throw new BusinessException(ErrorCode.SHOW_ALREADY_STARTED, "공연이 이미 시작되어 예약을 취소할 수 없습니다.");
         }
 
@@ -315,7 +347,7 @@ public class ReservationService {
             payment.cancel(refundedQuote != null ? refundedQuote : quoteRefund(reservation, payment, LocalDateTime.now()));
         }
 
-        reservation.setStatus(ReservationStatus.CANCELLED);
+        reservation.cancel();
     }
 
     // 결제 없이 일정 시간 이상 방치된 PENDING 예약들을 찾아 좌석을 회수 (스케줄러 전용, 소유자 검증/공연 시작 제한 없음)
@@ -372,7 +404,7 @@ public class ReservationService {
 
         releaseSeats(seats);
         for (Reservation reservation : pending) {
-            reservation.setStatus(ReservationStatus.CANCELLED);
+            reservation.cancel();
         }
         return pending.size();
     }

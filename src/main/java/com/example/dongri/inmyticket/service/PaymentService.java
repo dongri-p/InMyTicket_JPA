@@ -16,6 +16,7 @@ import com.example.dongri.inmyticket.domain.ErrorCode;
 import com.example.dongri.inmyticket.domain.Payment;
 import com.example.dongri.inmyticket.domain.PaymentStatus;
 import com.example.dongri.inmyticket.domain.PgProvider;
+import com.example.dongri.inmyticket.domain.RefundQuote;
 import com.example.dongri.inmyticket.domain.Reservation;
 import com.example.dongri.inmyticket.external.PgClient;
 import com.example.dongri.inmyticket.repository.PaymentRepository;
@@ -228,12 +229,69 @@ public class PaymentService {
 
         // 1. 결제했던 PG로, 취소 수수료를 뺀 금액만 환불 요청 (돌려줄 금액이 0원이면 PG를 부르지 않음 - 0원 좌석)
         refund.filter(plan -> plan.quote().refundAmount() > 0)
-                .ifPresent(plan -> pgClient(plan.pgProvider()).cancel(plan.paymentKey(),
-                        "고객 예매 취소 (" + plan.quote().reason() + ")", plan.quote().refundAmount()));
+                .ifPresent(plan -> requestRefund(reservationId, plan));
 
         // 2. 외부 환불 통신이 성공하면(혹은 환불할 결제가 없으면), 진짜 DB를 업데이트하는 '짧은 트랜잭션 서비스'를 호출.
         // 확인 시점 이후 결제가 새로 완료됐다면(환불 대상이 없었는데 실제로는 결제가 생김) 조용히 넘어가지 않고
         // cancelAfterRefundCheck가 재시도를 요구하는 예외를 던짐
         reservationService.cancelAfterRefundCheck(memberId, reservationId, refund.map(RefundPlan::quote).orElse(null));
+    }
+
+    // prepareRefund가 CANCELLING과 환불 금액을 이미 저장한 상태.
+    // PG가 거절하면 돈이 나가지 않았으므로 결제 완료로 되돌리고, 결과를 모르면 CANCELLING으로 두어 recoverStuckRefunds가 결론을 냄
+    private void requestRefund(Long reservationId, RefundPlan plan) {
+        try {
+            pgClient(plan.pgProvider()).cancel(plan.paymentKey(),
+                    "고객 예매 취소 (" + plan.quote().reason() + ")", plan.quote().refundAmount());
+        } catch (BusinessException e) {
+            if (e.getErrorCode() == ErrorCode.PG_UNAVAILABLE) {
+                log.warn("예약(id={}) 환불 결과를 알 수 없어 CANCELLING으로 두고 나중에 확인합니다.", reservationId);
+                throw new BusinessException(ErrorCode.REFUND_RESULT_UNKNOWN, ErrorCode.REFUND_RESULT_UNKNOWN.getMessage(), e);
+            }
+            reservationService.revertCancellingToConfirmed(reservationId);
+            throw e;
+        }
+    }
+
+    // cutoff가 지나도록 CANCELLING인 예약을 PG에 물어 정리 (스케줄러 전용). 처리한 건수를 돌려줌
+    // 한 건이 실패해도 나머지는 계속하고, 실패한 건은 CANCELLING으로 남아 다음 주기에 다시 물음
+    public int recoverStuckRefunds(LocalDateTime cutoff) {
+        int recoveredCount = 0;
+        for (StuckRefund stuck : reservationService.findStuckRefunds(cutoff)) {
+            try {
+                recoverStuckRefund(stuck);
+                recoveredCount++;
+            } catch (RuntimeException e) {
+                log.warn("예약(id={}) 환불 여부를 확인하지 못해 다음에 다시 확인합니다. 원인={}", stuck.reservationId(), e.getMessage());
+            }
+        }
+        return recoveredCount;
+    }
+
+    private void recoverStuckRefund(StuckRefund stuck) {
+        PgClient pgClient = pgClient(stuck.pgProvider());
+        Optional<Integer> refundedAtPg = pgClient.findRefundedAmount(stuck.paymentKey());
+        if (refundedAtPg.isEmpty()) {
+            // 환불 요청이 PG에 닿지 않음 -> 처음 정한 금액으로 다시 요청 (그사이 수수료 구간이 바뀌어도 고객이 확인한 금액 그대로)
+            try {
+                pgClient.cancel(stuck.paymentKey(), "고객 예매 취소 (재요청)", stuck.refundAmount());
+            } catch (BusinessException e) {
+                if (e.getErrorCode() == ErrorCode.PAYMENT_REJECTED) {
+                    log.error("예약(id={}) 환불을 PG가 거절해 결제 완료로 되돌립니다. 원인={}", stuck.reservationId(), e.getMessage());
+                    reservationService.revertCancellingToConfirmed(stuck.reservationId());
+                    return;
+                }
+                throw e;
+            }
+        }
+        // 기록은 항상 PG에서 실제로 환불된 금액을 따름
+        int refunded = refundedAtPg.orElse(stuck.refundAmount());
+        if (refunded != stuck.refundAmount()) {
+            log.error("예약(id={}) PG 환불액({})이 요청한 금액({})과 달라 PG 기준으로 기록합니다.",
+                    stuck.reservationId(), refunded, stuck.refundAmount());
+        }
+        reservationService.cancelAfterRefundCheck(stuck.memberId(), stuck.reservationId(),
+                RefundQuote.refunded(stuck.paidAmount(), refunded));
+        log.warn("예약(id={}) 응답을 못 받은 환불을 확인해 취소를 마무리했습니다.", stuck.reservationId());
     }
 }

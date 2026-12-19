@@ -34,8 +34,8 @@ public class PaymentApprovalService {
         reservation.assertOwner(memberId);
 
         // 3. 결제 가능한 상태인지 확인 (PENDING: 단위테스트 등에서 직접 승인, PROCESSING: PaymentService 정상 흐름)
-        // CONFIRMED(중복 결제)/CANCELLED(취소된 예약 결제)만 명시적으로 거부
-        if (reservation.getStatus() == ReservationStatus.CONFIRMED || reservation.getStatus() == ReservationStatus.CANCELLED) {
+        // CONFIRMED(중복 결제)/CANCELLING·CANCELLED(취소된 예약 결제)만 명시적으로 거부
+        if (reservation.getStatus() != ReservationStatus.PENDING && reservation.getStatus() != ReservationStatus.PROCESSING) {
             throw new BusinessException(ErrorCode.RESERVATION_NOT_PAYABLE);
         }
 
@@ -50,7 +50,7 @@ public class PaymentApprovalService {
         paymentRepository.save(payment);
 
         // 5. 예약의 상태도 결제 완료로 변경
-        reservation.setStatus(ReservationStatus.CONFIRMED);
+        reservation.confirm();
 
         return payment.getId();
     }

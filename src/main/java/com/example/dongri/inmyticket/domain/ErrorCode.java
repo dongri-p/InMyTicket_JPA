@@ -36,10 +36,12 @@ public enum ErrorCode {
     SEAT_NOT_FOUND(400, "존재하지 않는 좌석이 포함되어 있습니다."),
     MIXED_SCHEDULE_SEATS(400, "같은 회차의 좌석만 함께 예매할 수 있습니다."),
     SEAT_ALREADY_RESERVED(409, "이미 예매 완료된 좌석입니다."),
+    SEAT_LIMIT_EXCEEDED(409, "한 회차에 예매할 수 있는 좌석 수를 넘었습니다."),
     SEAT_NOT_RESERVED(409, "예매되지 않은 좌석은 취소할 수 없습니다."),
     SHOW_ALREADY_STARTED(409, "공연이 이미 시작되었습니다."),
     BOOKING_NOT_OPEN(409, "아직 예매 오픈 전입니다."),
     RESERVATION_ALREADY_CANCELLED(409, "이미 취소된 예약입니다."),
+    CANCEL_ALREADY_PROCESSING(409, "환불을 처리하고 있습니다. 몇 분 뒤 내 예매에서 확인해 주세요."),
 
     // 결제
     PAYMENT_NOT_FOUND(404, "존재하지 않는 결제입니다."),
@@ -56,7 +58,8 @@ public enum ErrorCode {
     PG_UNAVAILABLE(502, "결제 서버와 통신 중 오류가 발생했습니다."),
     PG_BUSY(503, "결제 요청이 몰려 처리하지 못했습니다. 청구된 금액은 없으니 잠시 후 다시 결제해 주세요."),
     PG_NOT_REACHED(503, "결제 서버에 연결하지 못했습니다. 청구된 금액은 없으니 잠시 후 다시 결제해 주세요."),
-    PAYMENT_RESULT_UNKNOWN(502, "결제 결과를 확인하지 못했습니다. 다시 결제하지 마시고 몇 분 뒤 내 예매에서 확인해 주세요.");
+    PAYMENT_RESULT_UNKNOWN(502, "결제 결과를 확인하지 못했습니다. 다시 결제하지 마시고 몇 분 뒤 내 예매에서 확인해 주세요."),
+    REFUND_RESULT_UNKNOWN(502, "환불 결과를 확인하지 못했습니다. 자동으로 다시 확인하니 몇 분 뒤 내 예매에서 확인해 주세요.");
 
     private final int status;
     private final String message;

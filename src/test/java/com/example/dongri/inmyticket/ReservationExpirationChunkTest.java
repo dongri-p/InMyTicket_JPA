@@ -10,6 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -54,7 +55,7 @@ public class ReservationExpirationChunkTest {
     private Long staleReservation(Seat seat) {
         Long reservationId = reservationService.reserve(member.getId(), seat.getId());
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusMinutes(20));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusMinutes(20));
         reservationRepository.save(reservation);
         return reservationId;
     }

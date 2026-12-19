@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-// 결제 없이 방치된 PENDING 예약의 좌석 회수 + PROCESSING에 고착된 예약 복구를 주기적으로 수행
+// 결제 없이 방치된 PENDING 예약의 좌석 회수 + PROCESSING·CANCELLING에 고착된 예약 복구를 주기적으로 수행
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -40,6 +40,16 @@ public class ReservationExpirationScheduler {
         int recoveredCount = paymentService.recoverStuckPayments(cutoff);
         if (recoveredCount > 0) {
             log.warn("결제 진행 중(PROCESSING) 상태로 고착된 {}건의 예약을 정리했습니다. (기준 시각: {})", recoveredCount, cutoff);
+        }
+    }
+
+    // 환불 응답을 못 받았거나 서버가 죽어 CANCELLING에 남은 예약을, PG에 물어 취소를 마무리
+    @Scheduled(fixedDelayString = "${reservation.expiration-check-interval-ms}")
+    public void recoverStuckCancellingReservations() {
+        LocalDateTime cutoff = LocalDateTime.now().minusMinutes(processingTimeoutMinutes);
+        int recoveredCount = paymentService.recoverStuckRefunds(cutoff);
+        if (recoveredCount > 0) {
+            log.warn("환불 중(CANCELLING) 상태로 남은 {}건의 예약을 정리했습니다. (기준 시각: {})", recoveredCount, cutoff);
         }
     }
 }

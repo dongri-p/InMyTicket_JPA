@@ -9,6 +9,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -65,7 +66,7 @@ public class CancelWithFeeTest {
         scheduleRepository.save(schedule);
         Long reservationId = reservationService.reserve(member.getId(), seat.getId());
         Reservation reservation = reservationRepository.findById(reservationId).orElseThrow();
-        reservation.setReservedAt(LocalDateTime.now().minusDays(2));
+        ReflectionTestUtils.setField(reservation, "reservedAt", LocalDateTime.now().minusDays(2));
         reservationRepository.save(reservation);
         paymentApprovalService.approve(member.getId(), reservationId, "fee-key-" + UUID.randomUUID(), PgProvider.DEMO);
 

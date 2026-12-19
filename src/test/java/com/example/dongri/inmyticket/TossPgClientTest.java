@@ -20,6 +20,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.concurrent.ExecutorService;
+import java.util.Optional;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -158,6 +159,39 @@ public class TossPgClientTest {
         client.cancel("pay_key_1", "결제 반영 실패로 승인 취소", null);
 
         Assertions.assertNull(objectMapper.readTree(requestBody.get()).get("cancelAmount"));
+    }
+
+    @Test
+    @DisplayName("환불 조회: 취소 내역의 금액을 더해 돌려주고, 취소된 적이 없으면 빈 값이다")
+    void findRefundedAmount_sumsCancels() throws IOException {
+        TossPgClient refunded = clientRespondingWith(200,
+                "{\"status\":\"PARTIAL_CANCELED\",\"cancels\":[{\"cancelAmount\":135000}]}");
+        Assertions.assertEquals(Optional.of(135000), refunded.findRefundedAmount("pay_key_1"));
+        server.stop(0);
+
+        TossPgClient notRefunded = clientRespondingWith(200, "{\"status\":\"DONE\",\"cancels\":null}");
+        Assertions.assertEquals(Optional.empty(), notRefunded.findRefundedAmount("pay_key_1"));
+    }
+
+    @Test
+    @DisplayName("환불 조회: 토스가 오류를 주면 환불 안 됨으로 단정하지 않는다")
+    void findRefundedAmount_serverError_throws() throws IOException {
+        TossPgClient client = clientRespondingWith(500, "{\"code\":\"FAILED_INTERNAL_SYSTEM_PROCESSING\",\"message\":\"내부 오류\"}");
+
+        BusinessException thrown = Assertions.assertThrows(BusinessException.class, () -> client.findRefundedAmount("pay_key_1"));
+
+        Assertions.assertEquals(ErrorCode.PG_UNAVAILABLE, thrown.getErrorCode());
+    }
+
+    @Test
+    @DisplayName("이미 취소된 결제라는 응답은 거절로 보지 않고 결과 확인이 필요한 상태로 다룬다")
+    void cancel_alreadyCanceled_isUndecided() throws IOException {
+        TossPgClient client = clientRespondingWith(400, "{\"code\":\"ALREADY_CANCELED_PAYMENT\",\"message\":\"이미 취소된 결제 입니다.\"}");
+
+        BusinessException thrown = Assertions.assertThrows(BusinessException.class,
+                () -> client.cancel("pay_key_1", "고객 예매 취소", 135000));
+
+        Assertions.assertEquals(ErrorCode.PG_UNAVAILABLE, thrown.getErrorCode());
     }
 
     @Test

@@ -6,6 +6,8 @@ import java.time.Duration;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,6 +38,7 @@ public class TossPgClient implements PgClient {
 
     // 토스 권장 승인 응답 대기 시간은 길게 잡혀 있어서 넉넉히 둠. 넘기면 승인 여부를 모르는 상태로 보고 나중에 조회함
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
+    private static final Set<String> RESULT_UNDECIDED_CODES = Set.of("IDEMPOTENT_REQUEST_PROCESSING", "ALREADY_CANCELED_PAYMENT");
 
     public static final int DEFAULT_MAX_CONNECTIONS = 1000;
 
@@ -126,16 +129,35 @@ public class TossPgClient implements PgClient {
     // 다른 404(상점을 못 찾음 등)는 결제 상태를 알려 준 게 아니므로 미승인으로 단정하지 않음
     @Override
     public boolean isApproved(String paymentKey) {
+        return findPayment(paymentKey)
+                .map(payment -> "DONE".equals(payment.path("status").asText()))
+                .orElse(false);
+    }
+
+    // 취소 내역(cancels)의 금액을 더해 실제로 환불된 금액을 구함 (수수료를 뗀 부분 환불은 PARTIAL_CANCELED)
+    @Override
+    public Optional<Integer> findRefundedAmount(String paymentKey) {
+        JsonNode payment = findPayment(paymentKey)
+                .orElseThrow(() -> new BusinessException(ErrorCode.PG_UNAVAILABLE, "환불할 결제를 토스에서 찾지 못했습니다."));
+        int refunded = 0;
+        for (JsonNode cancel : payment.path("cancels")) {
+            refunded += cancel.path("cancelAmount").asInt();
+        }
+        return refunded > 0 ? Optional.of(refunded) : Optional.empty();
+    }
+
+    // 토스에 그 결제가 없으면 빈 값, 조회 자체가 실패하면 PG_UNAVAILABLE
+    private Optional<JsonNode> findPayment(String paymentKey) {
         try {
             String body = webClient.get()
                     .uri("/v1/payments/{paymentKey}", paymentKey)
                     .retrieve()
                     .bodyToMono(String.class)
                     .block(TIMEOUT);
-            return "DONE".equals(objectMapper.readTree(body).path("status").asText());
+            return Optional.of(objectMapper.readTree(body));
         } catch (WebClientResponseException.NotFound e) {
             if (readTossField(e.getResponseBodyAsString(), "code").startsWith("NOT_FOUND_PAYMENT")) {
-                return false;
+                return Optional.empty();
             }
             log.warn("토스페이먼츠 결제 조회 실패. body={}", e.getResponseBodyAsString());
             throw new BusinessException(ErrorCode.PG_UNAVAILABLE, "결제 조회 중 오류가 발생했습니다.", e);
@@ -164,6 +186,11 @@ public class TossPgClient implements PgClient {
             if (e.getStatusCode().is5xxServerError()) {
                 log.warn("토스페이먼츠 {} 서버 오류. status={}", action, e.getStatusCode());
                 throw new BusinessException(ErrorCode.PG_UNAVAILABLE, action + " 통신 중 오류가 발생했습니다.", e);
+            }
+            // 같은 요청을 토스가 아직 처리 중이거나 이미 취소된 결제 -> 거절로 단정하지 않고, 조회해서 실제 결과를 확인하게 함
+            if (RESULT_UNDECIDED_CODES.contains(readTossField(e.getResponseBodyAsString(), "code"))) {
+                log.warn("토스페이먼츠 {} 결과 확인 필요. body={}", action, e.getResponseBodyAsString());
+                throw new BusinessException(ErrorCode.PG_UNAVAILABLE, action + " 결과를 확인해야 합니다.", e);
             }
             // 토스는 실패 시 {"code": "...", "message": "..."}로 이유를 내려줌 -> 사용자에게 그 문구를 보여줌
             String message = readTossField(e.getResponseBodyAsString(), "message");

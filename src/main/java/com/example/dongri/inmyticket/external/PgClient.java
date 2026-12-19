@@ -1,5 +1,7 @@
 package com.example.dongri.inmyticket.external;
 
+import java.util.Optional;
+
 import com.example.dongri.inmyticket.domain.PgProvider;
 
 // 외부 결제 대행사(PG) 연동 창구. 토스페이먼츠(TossPgClient)와 데모 결제(DemoPgClient)가 있고,
@@ -18,4 +20,7 @@ public interface PgClient {
 
     // 승인 결과를 모를 때(타임아웃, 서버 재시작) PG에 실제로 승인됐는지 물음. 확인하지 못하면 PG_UNAVAILABLE
     boolean isApproved(String paymentKey);
+
+    // 환불 결과를 모를 때 PG에서 실제로 환불된 금액을 물음. 환불된 적이 없으면 빈 값, 확인하지 못하면 PG_UNAVAILABLE
+    Optional<Integer> findRefundedAmount(String paymentKey);
 }

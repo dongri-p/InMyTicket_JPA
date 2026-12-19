@@ -48,7 +48,7 @@ public class NaivePgApprovalSimulator {
         // 3. PG 통신 이후 DB 반영
         Payment payment = Payment.createPayment(reservation, reservation.getTotalPrice(), paymentKey, PgProvider.DEMO);
         paymentRepository.save(payment);
-        reservation.setStatus(ReservationStatus.CONFIRMED);
+        reservation.confirm();
 
         return payment.getId();
     }
