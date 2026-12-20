@@ -61,6 +61,12 @@ reservation:
   # 자동 회수 스케줄러 실행 주기(ms)
   expiration-check-interval-ms: 60000
 
+demo:
+  # 방문자가 함께 쓰는 체험 계정. 예매가 쌓이면 회원당 회차 4석 제한에 걸려 다음 방문자가 예매할 수 없으므로,
+  # 예매한 지 이 시간(분)이 지난 결제 완료 예매를 자동으로 취소함
+  login-id: demo
+  reservation-keep-minutes: 30
+
 payment:
   # PG 승인 요청을 동시에 이만큼까지만 보냄. 토스 연결 풀(toss.max-connections)보다 작게 둬서(같거나 크면 기동 실패)
   # 풀 안에서 줄 서다 거절·타임아웃되는 일(= PG에 안 갔는데 결과 모름으로 남는 일)이 없게 하고, 나머지 50개는 환불·조회용으로 남김
