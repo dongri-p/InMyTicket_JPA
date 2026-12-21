@@ -58,6 +58,15 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
            "and r.cancellingStartedAt < :cutoff")
     List<Reservation> findStuckCancelling(@Param("cutoff") LocalDateTime cutoff);
 
+    // 체험 계정의 오래된 결제 완료 예매 id (자동 정리용). 시작한 공연은 취소할 수 없으므로 뺌
+    @Query("select distinct r.id from Reservation r join r.tickets t " +
+           "where r.member.loginId = :loginId " +
+           "and r.status = com.example.dongri.inmyticket.domain.ReservationStatus.CONFIRMED " +
+           "and r.reservedAt < :cutoff and t.seat.schedule.startTime > :now")
+    List<Long> findConfirmedIdsToCleanUp(@Param("loginId") String loginId,
+                                         @Param("cutoff") LocalDateTime cutoff,
+                                         @Param("now") LocalDateTime now);
+
     // 내 예매 목록 조회 - N+1 방지를 위해 좌석/회차/공연을 한 방에 페치 조인
     // payment는 없을 수도 있어서 left join fetch
     @Query("select distinct r from Reservation r " +

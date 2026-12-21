@@ -12,7 +12,7 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 public class SchedulingConfig {
 
     // @Scheduled 작업 수 이상이어야 함 (SchedulerIsolationTest가 확인)
-    private static final int POOL_SIZE = 8;
+    private static final int POOL_SIZE = 10;
 
     @Bean
     ThreadPoolTaskScheduler taskScheduler() {
