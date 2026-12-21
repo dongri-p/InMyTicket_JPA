@@ -2,7 +2,10 @@ package com.example.dongri.inmyticket.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import com.example.dongri.inmyticket.domain.BusinessException;
 import com.example.dongri.inmyticket.domain.ErrorCode;
@@ -26,6 +29,7 @@ public class MemberService {
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
     private final LoginAttemptGuard loginAttemptGuard;
+    private final PlatformTransactionManager transactionManager;
 
     @Transactional
     public Long join(Member member) {
@@ -61,6 +65,10 @@ public class MemberService {
     /**
      * 로그인 처리 및 JWT 토큰 발급
      */
+    // BCrypt 비교(수십 ms)를 DB 트랜잭션 밖에서 함: 회원 조회만 짧은 트랜잭션으로 하고 커넥션을 바로 돌려줌
+    // (트랜잭션 없이 repository를 부르면 이 메서드가 끝날 때까지 커넥션을 쥐고 있으므로 조회를 TransactionTemplate으로 감쌈)
+    // (클래스 기본 readOnly 트랜잭션 안에서 비교하면 로그인이 몰릴 때 그동안 커넥션을 쥐고 있어 다른 요청이 기다림)
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public String login(String loginId, String password, String clientIp) {
         // 0. 반복된 로그인 실패가 있었다면 잠금 여부부터 확인 (무차별 대입 방지).
         // (loginId, clientIp) 조합으로 잠그므로, 공격자가 타인의 loginId로 실패를 유발해도
@@ -68,7 +76,9 @@ public class MemberService {
         loginAttemptGuard.checkNotLocked(loginId, clientIp);
 
         // 1. 아이디로 회원 조회
-        Member member = memberRepository.findByLoginId(loginId).orElse(null);
+        TransactionTemplate readOnly = new TransactionTemplate(transactionManager);
+        readOnly.setReadOnly(true);
+        Member member = readOnly.execute(status -> memberRepository.findByLoginId(loginId).orElse(null));
 
         // 2. 비밀번호 검증 - 계정이 없어도 더미 해시로 동일하게 BCrypt 비교를 수행해
         // 응답시간 차이로 계정 존재 여부가 드러나는 타이밍 사이드채널을 막음
