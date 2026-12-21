@@ -195,6 +195,17 @@ public class TossPgClientTest {
     }
 
     @Test
+    @DisplayName("이미 처리된 결제라는 승인 응답은 거절로 보지 않고 결과 확인이 필요한 상태로 다룬다")
+    void approve_alreadyProcessed_isUndecided() throws IOException {
+        TossPgClient client = clientRespondingWith(400, "{\"code\":\"ALREADY_PROCESSED_PAYMENT\",\"message\":\"이미 처리된 결제 입니다.\"}");
+
+        BusinessException thrown = Assertions.assertThrows(BusinessException.class,
+                () -> client.approve("pay_key_1", "order-1", 135000));
+
+        Assertions.assertEquals(ErrorCode.PG_UNAVAILABLE, thrown.getErrorCode());
+    }
+
+    @Test
     @DisplayName("토스 승인은 공용 연결 풀(최대 500)에 묶이지 않고 600건을 동시에 보낸다")
     void approve_usesOwnConnectionPool_beyondSharedDefault() throws Exception {
         int requests = 600;
