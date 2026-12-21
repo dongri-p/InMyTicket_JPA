@@ -38,7 +38,8 @@ public class TossPgClient implements PgClient {
 
     // 토스 권장 승인 응답 대기 시간은 길게 잡혀 있어서 넉넉히 둠. 넘기면 승인 여부를 모르는 상태로 보고 나중에 조회함
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
-    private static final Set<String> RESULT_UNDECIDED_CODES = Set.of("IDEMPOTENT_REQUEST_PROCESSING", "ALREADY_CANCELED_PAYMENT");
+    private static final Set<String> RESULT_UNDECIDED_CODES = Set.of(
+            "IDEMPOTENT_REQUEST_PROCESSING", "ALREADY_CANCELED_PAYMENT", "ALREADY_PROCESSED_PAYMENT");
 
     public static final int DEFAULT_MAX_CONNECTIONS = 1000;
 
@@ -187,7 +188,8 @@ public class TossPgClient implements PgClient {
                 log.warn("토스페이먼츠 {} 서버 오류. status={}", action, e.getStatusCode());
                 throw new BusinessException(ErrorCode.PG_UNAVAILABLE, action + " 통신 중 오류가 발생했습니다.", e);
             }
-            // 같은 요청을 토스가 아직 처리 중이거나 이미 취소된 결제 -> 거절로 단정하지 않고, 조회해서 실제 결과를 확인하게 함
+            // 같은 요청을 토스가 아직 처리 중이거나, 이미 승인·취소된 결제 -> 거절로 단정하지 않고, 조회해서 실제 결과를 확인하게 함
+            // (승인 응답을 놓친 뒤 다시 승인을 보내면 ALREADY_PROCESSED_PAYMENT가 옴. 거절로 보면 돈은 나갔는데 예약은 PENDING으로 돌아감)
             if (RESULT_UNDECIDED_CODES.contains(readTossField(e.getResponseBodyAsString(), "code"))) {
                 log.warn("토스페이먼츠 {} 결과 확인 필요. body={}", action, e.getResponseBodyAsString());
                 throw new BusinessException(ErrorCode.PG_UNAVAILABLE, action + " 결과를 확인해야 합니다.", e);

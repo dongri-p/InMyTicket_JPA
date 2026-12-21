@@ -111,8 +111,11 @@ public class ReservationExpirationTest {
         Assertions.assertEquals(ReservationStatus.PROCESSING, result.getStatus());
         Assertions.assertEquals(SeatStatus.RESERVED, seatRepository.findById(seat.getId()).get().getStatus());
 
-        // PG 통신 실패 시나리오: PROCESSING -> PENDING으로 되돌리면 다시 자동만료 대상이 된다
+        // PG 통신 실패 시나리오: PROCESSING -> PENDING으로 되돌리면, 되돌린 시각부터 결제 시간이 지난 뒤 다시 자동만료 대상이 된다
         reservationService.revertProcessingToPending(reservationId);
+        Reservation reverted = reservationRepository.findById(reservationId).orElseThrow();
+        ReflectionTestUtils.setField(reverted, "paymentRevertedAt", LocalDateTime.now().minusMinutes(15));
+        reservationRepository.save(reverted);
         int expiredAfterRevert = reservationService.expireStalePendingReservations(LocalDateTime.now().minusMinutes(10));
         Assertions.assertEquals(1, expiredAfterRevert);
         Assertions.assertEquals(ReservationStatus.CANCELLED, reservationRepository.findById(reservationId).orElseThrow().getStatus());
