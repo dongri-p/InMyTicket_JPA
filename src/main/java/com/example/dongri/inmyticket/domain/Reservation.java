@@ -52,6 +52,10 @@ public class Reservation {
     // 승인 요청 중인 결제. 응답을 못 받고 끝나면 이 키로 PG에 승인 여부를 물음 (요청 전에 저장해야 서버가 죽어도 남음)
     private String processingPaymentKey;
 
+    // 결제를 시작했다가 승인되지 않아 PENDING으로 되돌린 시각. 자동 만료는 예약 시각과 이 시각 중 늦은 쪽을 기준으로 셈
+    // (예약 9분 뒤 결제를 시작해 복구 스케줄러가 5분 뒤 되돌리면, 예약 시각 기준으론 되돌리자마자 만료돼 다시 결제할 틈이 없었음)
+    private LocalDateTime paymentRevertedAt;
+
     @Enumerated(EnumType.STRING)
     @Column(length = 20)
     private PgProvider processingPgProvider;
@@ -104,9 +108,16 @@ public class Reservation {
     public void revertPayment() {
         requireStatus(ReservationStatus.PROCESSING);
         status = ReservationStatus.PENDING;
+        paymentRevertedAt = LocalDateTime.now();
         processingStartedAt = null;
         processingPaymentKey = null;
         processingPgProvider = null;
+    }
+
+    // 결제 없이 결제 시간이 지난 예약인지 (cutoff = 지금 - 결제 제한 시간)
+    public boolean isPaymentWindowOver(LocalDateTime cutoff) {
+        return status == ReservationStatus.PENDING && reservedAt.isBefore(cutoff)
+                && (paymentRevertedAt == null || paymentRevertedAt.isBefore(cutoff));
     }
 
     public void confirm() {

@@ -60,29 +60,29 @@ public class ReservationService {
     private static final DateTimeFormatter OPEN_AT_FORMAT = DateTimeFormatter.ofPattern("M월 d일 HH:mm");
 
     // 좌석 1개 예매 - 좌석 목록 버전에 위임
-    @Transactional
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public Long reserve(Long memberId, Long seatId) {
         return reserve(memberId, List.of(seatId));
     }
 
     // 티켓 예매하기 (같은 회차 좌석 여러 개를 예약 1건으로 묶음)
-    @Transactional
+    // 예매 오픈·대기열 입장 확인은 DB 트랜잭션 밖에서 먼저 함: 대기열은 Redis에 물어보는데, 트랜잭션 안에서 물으면
+    // Redis가 느릴 때 DB 커넥션(풀 10개)과 회원 락을 쥔 채 기다려 대기열과 상관없는 요청까지 막음
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public Long reserve(Long memberId, List<Long> seatIds) {
 
         if (new HashSet<>(seatIds).size() != seatIds.size()) {
             throw new BusinessException(ErrorCode.DUPLICATE_SEAT_SELECTION);
         }
 
-        // 같은 회원의 요청끼리만 줄을 세움 - 아래에서 세는 좌석 수가 동시에 보낸 다른 요청까지 반영되게 함.
-        // MySQL은 트랜잭션의 첫 일반 조회 시점으로 데이터를 고정하므로(REPEATABLE READ), 다른 조회보다 먼저 잡아야 앞 요청의 예매가 보임
-        Member member = memberRepository.findByIdWithLock(memberId)
-                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
-
-        // 0. 회차 단위 관문을 좌석 락을 잡기 전에 확인 (여러 회차가 섞였으면 아래에서 MIXED_SCHEDULE_SEATS로 거절)
+        // 0. 회차 단위 관문 (여러 회차가 섞였으면 트랜잭션 안에서 MIXED_SCHEDULE_SEATS로 거절)
         //    - 예매 오픈 전이면 거절
         //    - 오픈 직후 대기열 운영 중이면, 대기열에서 입장한 회원만 통과
-        //    - 요청을 나눠 보내 결제 없이 좌석을 쓸어 담지 못하게, 이미 잡은 좌석까지 더해 4석까지만
-        List<Schedule> schedules = seatRepository.findSchedulesOfSeats(seatIds);
+        // 회차 조회도 짧은 트랜잭션으로 끝내 커넥션을 바로 돌려줌 (트랜잭션 없이 읽으면 이 메서드가 끝날 때까지
+        // 커넥션을 쥐고 있어, 아래 예매 트랜잭션이 커넥션을 하나 더 기다리다 동시 요청이 많으면 풀이 바닥남)
+        TransactionTemplate readOnly = new TransactionTemplate(transactionManager);
+        readOnly.setReadOnly(true);
+        List<Schedule> schedules = readOnly.execute(status -> seatRepository.findSchedulesOfSeats(seatIds));
         if (schedules.size() == 1) {
             Schedule target = schedules.get(0);
             LocalDateTime now = LocalDateTime.now();
@@ -91,6 +91,22 @@ public class ReservationService {
                         "예매는 " + target.getBookingOpenAt().format(OPEN_AT_FORMAT) + "에 열립니다.");
             }
             bookingQueueService.assertAdmitted(target, memberId, now);
+        }
+
+        return new TransactionTemplate(transactionManager).execute(status -> reserveInTransaction(memberId, seatIds));
+    }
+
+    private Long reserveInTransaction(Long memberId, List<Long> seatIds) {
+
+        // 같은 회원의 요청끼리만 줄을 세움 - 아래에서 세는 좌석 수가 동시에 보낸 다른 요청까지 반영되게 함.
+        // MySQL은 트랜잭션의 첫 일반 조회 시점으로 데이터를 고정하므로(REPEATABLE READ), 다른 조회보다 먼저 잡아야 앞 요청의 예매가 보임
+        Member member = memberRepository.findByIdWithLock(memberId)
+                .orElseThrow(() -> new BusinessException(ErrorCode.MEMBER_NOT_FOUND));
+
+        // 0-0. 요청을 나눠 보내 결제 없이 좌석을 쓸어 담지 못하게, 이미 잡은 좌석까지 더해 4석까지만 (회원 락 안에서 셈)
+        List<Schedule> schedules = seatRepository.findSchedulesOfSeats(seatIds);
+        if (schedules.size() == 1) {
+            Schedule target = schedules.get(0);
             long heldSeats = reservationRepository.countActiveSeats(memberId, target.getId());
             if (heldSeats + seatIds.size() > MAX_SEATS_PER_SCHEDULE) {
                 throw new BusinessException(ErrorCode.SEAT_LIMIT_EXCEEDED,
@@ -360,14 +376,14 @@ public class ReservationService {
         List<Long> candidateIds = reservationRepository.findIdsByStatusAndReservedAtBefore(ReservationStatus.PENDING, cutoff);
         int expiredCount = 0;
         for (int from = 0; from < candidateIds.size(); from += expireChunkSize) {
-            expiredCount += expireIsolated(candidateIds.subList(from, Math.min(from + expireChunkSize, candidateIds.size())));
+            expiredCount += expireIsolated(candidateIds.subList(from, Math.min(from + expireChunkSize, candidateIds.size())), cutoff);
         }
         return expiredCount;
     }
 
-    private int expireIsolated(List<Long> reservationIds) {
+    private int expireIsolated(List<Long> reservationIds, LocalDateTime cutoff) {
         try {
-            Integer expired = new TransactionTemplate(transactionManager).execute(status -> expirePendingChunk(reservationIds));
+            Integer expired = new TransactionTemplate(transactionManager).execute(status -> expirePendingChunk(reservationIds, cutoff));
             return expired == null ? 0 : expired;
         } catch (RuntimeException e) {
             if (reservationIds.size() == 1) {
@@ -377,18 +393,19 @@ public class ReservationService {
             log.warn("자동 만료 묶음({}건, id {}~) 실패 - 한 건씩 다시 처리. 원인={}", reservationIds.size(), reservationIds.get(0), e.toString());
             int expired = 0;
             for (Long reservationId : reservationIds) {
-                expired += expireIsolated(List.of(reservationId));
+                expired += expireIsolated(List.of(reservationId), cutoff);
             }
             return expired;
         }
     }
 
     // 한 묶음: 예약 락 -> 상태 재확인 -> 좌석 락(묶음 전체 한 번) -> 회수. 락 순서는 예약 -> 좌석, 각각 id 오름차순 (취소 흐름과 같음)
-    private int expirePendingChunk(List<Long> reservationIds) {
+    private int expirePendingChunk(List<Long> reservationIds, LocalDateTime cutoff) {
         // 후보 조회는 락 없이 했으므로, 실제 처리 직전에 락을 걸고 상태를 재확인 (그 사이 결제/취소가 먼저 끝났을 수 있음)
         // 후보를 id로만 받았기 때문에 여기서 엔티티가 처음 로딩되어, 재확인이 캐시된 옛 상태가 아닌 최신 상태로 이뤄짐
+        // (그 사이 결제를 시작했다가 되돌려진 예약은 결제 시간이 다시 주어졌으므로 만료하지 않음)
         List<Reservation> pending = reservationRepository.findByIdInWithLock(reservationIds).stream()
-                .filter(reservation -> reservation.getStatus() == ReservationStatus.PENDING)
+                .filter(reservation -> reservation.isPaymentWindowOver(cutoff))
                 .collect(Collectors.toList());
         if (pending.isEmpty()) {
             return 0;

@@ -43,7 +43,9 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     // 엔티티가 아닌 id만 조회하는 이유: 후보를 엔티티로 읽으면 영속성 컨텍스트에 캐시되고, 이후 findByIdInWithLock이
     // DB에서 최신 행을 읽어와도 이미 관리 중인 엔티티를 덮어쓰지 않음 -> 그 사이 결제가 확정돼도 PENDING으로 보여
     // 결제된 예약을 만료시켜버림. id만 넘기면 락 조회가 엔티티를 처음 로딩하므로 항상 최신 상태를 봄
-    @Query("select r.id from Reservation r where r.status = :status and r.reservedAt < :cutoff")
+    // 결제가 되돌려진 예약은 되돌린 시각부터 다시 셈 (reservedAt 조건은 그대로 두어 (status, reserved_at) 인덱스로 범위를 좁힘)
+    @Query("select r.id from Reservation r where r.status = :status and r.reservedAt < :cutoff " +
+           "and (r.paymentRevertedAt is null or r.paymentRevertedAt < :cutoff)")
     List<Long> findIdsByStatusAndReservedAtBefore(@Param("status") ReservationStatus status,
                                                   @Param("cutoff") LocalDateTime cutoff);
 

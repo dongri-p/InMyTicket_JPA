@@ -13,6 +13,11 @@ spring:
   datasource:
     hikari:
       auto-commit: false
+  # Redis(예매 대기열)가 멈춰도 요청이 무한정 기다리지 않게 함. 응답이 없으면 대기열 오류(503)로 끝냄
+  data:
+    redis:
+      timeout: 1s
+      connect-timeout: 1s
   jpa:
     # OSIV 끔: 켜져 있으면 HTTP 요청 하나 동안 EntityManager를 공유해, 서비스에서 트랜잭션을 나눠도
     # 앞 트랜잭션에서 캐시된 엔티티를 뒤 트랜잭션의 락 조회가 그대로 받음(취소 중 결제 완료를 못 봄).
