@@ -14,7 +14,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 // KOPIS는 키 오류여도 HTTP 200 + 정상 응답과 같은 <dbs><db> 구조로 내려줌 -> 공연으로 파싱되면 안 됨
 // 로컬 HTTP 서버로 KOPIS 응답을 흉내 냄 (응답 XML은 실제 KOPIS에 등록 안 된 키로 호출해 받은 그대로)
@@ -30,6 +33,7 @@ public class KopisServiceErrorResponseTest {
                     + "<fcltynm>이천아트홀</fcltynm><genrenm>연극</genrenm><prfstate>공연예정</prfstate></db></dbs>";
 
     private HttpServer server;
+    private final AtomicReference<String> lastQuery = new AtomicReference<>();
 
     @AfterEach
     void stopServer() {
@@ -69,9 +73,24 @@ public class KopisServiceErrorResponseTest {
         Assertions.assertEquals("꽃의 비밀 [이천]", detail.getPrfnm());
     }
 
+    @Test
+    @DisplayName("공연 목록은 오늘부터 3개월 뒤까지로 조회한다 (고정 날짜 아님)")
+    void fetchRecentPerformances_searchesFromToday() throws IOException {
+        KopisService kopisService = kopisServiceRespondingWith(PERFORMANCE_XML);
+        LocalDate today = LocalDate.now();
+
+        kopisService.fetchRecentPerformances();
+
+        DateTimeFormatter yyyyMMdd = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String query = lastQuery.get();
+        Assertions.assertTrue(query.contains("stdate=" + today.format(yyyyMMdd)), query);
+        Assertions.assertTrue(query.contains("eddate=" + today.plusMonths(3).format(yyyyMMdd)), query);
+    }
+
     private KopisService kopisServiceRespondingWith(String xml) throws IOException {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", exchange -> {
+            lastQuery.set(exchange.getRequestURI().getQuery());
             byte[] body = xml.getBytes(StandardCharsets.UTF_8);
             exchange.getResponseHeaders().add("Content-Type", "text/xml;charset=UTF-8");
             exchange.sendResponseHeaders(200, body.length);
