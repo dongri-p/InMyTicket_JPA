@@ -1,5 +1,7 @@
 package com.example.dongri.inmyticket.external;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -32,6 +34,8 @@ public class KopisService {
     private static final List<String> GENRE_CODES =
             List.of("AAAA", "GGGA", "CCCA", "CCCC", "CCCD", "BBBC", "BBBE", "EEEB", "EEEA");
     private static final int ROWS_PER_GENRE = 10;
+    // 조회 기간: 오늘부터 이 개월 수 뒤까지 (날짜를 고정하면 해가 바뀔 때 새 공연을 못 가져옴)
+    private static final int SEARCH_MONTHS = 3;
     private static final long DETAIL_CALL_INTERVAL_MS = 200;
 
     // 장르 구분 없이 최근 등록순으로만 가져오면 특정 장르(대중음악 등)에 몰려 장르 메뉴가 비므로,
@@ -49,13 +53,16 @@ public class KopisService {
     }
 
     private List<KopisPerformanceResponse> fetchPerformancesByGenre(String genreCode) {
+        LocalDate today = LocalDate.now();
+        String from = today.format(DateTimeFormatter.BASIC_ISO_DATE); // yyyyMMdd
+        String to = today.plusMonths(SEARCH_MONTHS).format(DateTimeFormatter.BASIC_ISO_DATE);
         try {
             KopisPerformanceListResponse response = webClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path("/pblprfr") // 공연 목록 요청 엔드포인트
                             .queryParam("service", apiKey)
-                            .queryParam("stdate", "20260101") // 2026년 이후 공연 조회
-                            .queryParam("eddate", "20261231")
+                            .queryParam("stdate", from)
+                            .queryParam("eddate", to)
                             .queryParam("cpage", 1)
                             .queryParam("rows", ROWS_PER_GENRE)
                             .queryParam("shcate", genreCode)
